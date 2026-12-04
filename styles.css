@@ -932,7 +932,11 @@ h4 { font-size: 1.15rem; line-height: 1.3; }
 /* ---------- Visor de fotos ---------- */
 .lightbox { width: min(1180px, 94vw); max-width: none; max-height: 94vh; padding: 0; border: 0; background: transparent; overflow: visible; }
 .lightbox::backdrop { background: rgb(10 12 52 / 0.9); }
-.lightbox[open] { animation: rise 0.4s var(--ease); }
+.lightbox[open] { animation: lb-in 0.3s ease-out; }
+.lightbox[open]::backdrop { animation: lb-in 0.3s ease-out; }
+.lightbox[open] img { animation: lb-img 0.45s var(--ease); }
+@keyframes lb-in { from { opacity: 0; } }
+@keyframes lb-img { from { opacity: 0; scale: 0.96; } }
 .lightbox figure { margin: 0; }
 .lightbox img { max-height: 80vh; width: auto; margin-inline: auto; border-radius: 16px; }
 .lightbox figcaption { margin-top: 14px; text-align: center; color: #fff; font-size: 0.95rem; padding-inline: 64px; }
@@ -1008,8 +1012,9 @@ h2.rv.in { color: inherit; filter: none; }
 /* ---------- Al pasar de etapa ----------
    El panel nuevo entra desde el lado hacia el que se avanza, su contenido llega en cascada,
    la vía se llena con un brillo y la parada destino rebota y suelta un anillo. Solo tras un clic. */
-.js [data-tabs][data-dir="fwd"] { --from: 40px; }
-.js [data-tabs][data-dir="back"] { --from: -40px; }
+.js [data-tabs][data-dir="fwd"] { --from: 24px; }
+.js [data-tabs][data-dir="back"] { --from: -24px; }
+.js [data-tabs][data-dir] .step { overflow: clip; }
 .js [data-tabs][data-dir] .step:not([hidden]) { animation: pane-fade 0.35s var(--ease); }
 .js [data-tabs][data-dir] .step:not([hidden]) :is(.step-copy > *, .step-tiles li, h4, .step-grid > div, .touch) {
   animation: pane-in 0.55s var(--ease) backwards;
@@ -1019,10 +1024,10 @@ h2.rv.in { color: inherit; filter: none; }
 .js [data-tabs][data-dir] .step:not([hidden]) :is(.step-copy > :nth-child(4), .step-grid > :nth-child(3)) { animation-delay: 0.18s; }
 .js [data-tabs][data-dir] .step:not([hidden]) .touch { animation-delay: 0.24s; }
 /* el render se descubre desde el lado al que se va */
-.js [data-tabs][data-dir] .step:not([hidden]) .step-zoom { animation: media-in 0.7s var(--ease) 0.08s backwards; }
+.js [data-tabs][data-dir] .step:not([hidden]) .step-zoom { animation: media-in 0.55s var(--ease) 0.06s backwards; }
 .js [data-tabs][data-dir="back"] .step:not([hidden]) .step-zoom { animation-name: media-in-back; }
 /* la alternativa elegida se corona una vez */
-.js [data-tabs][data-dir] .step:not([hidden]) .step-zoom.is-chosen { animation: media-in 0.7s var(--ease) 0.08s backwards, crown 1.2s var(--ease) 0.75s; }
+.js [data-tabs][data-dir] .step:not([hidden]) .step-zoom.is-chosen { animation: media-in 0.55s var(--ease) 0.06s backwards, crown 1.2s var(--ease) 0.6s; }
 .js [data-tabs][data-dir="back"] .step:not([hidden]) .step-zoom.is-chosen { animation-name: media-in-back, crown; }
 /* pantallas de la app: también según la dirección */
 .js .modules[data-dir] .module-panel:not([hidden]) .device { animation: pane-in-device 0.55s var(--ease); }
@@ -1030,15 +1035,15 @@ h2.rv.in { color: inherit; filter: none; }
 @keyframes pane-fade { from { opacity: 0; } }
 @keyframes pane-in { from { opacity: 0; translate: var(--from, 40px) 0; } }
 @keyframes pane-in-device { from { opacity: 0; translate: var(--from, 40px) 0; scale: 0.98; } }
-@keyframes media-in { from { opacity: 0; clip-path: inset(0 0 0 100% round 18px); scale: 1.04; } }
-@keyframes media-in-back { from { opacity: 0; clip-path: inset(0 100% 0 0 round 18px); scale: 1.04; } }
+@keyframes media-in { from { opacity: 0; clip-path: inset(0 0 0 100% round 18px); } }
+@keyframes media-in-back { from { opacity: 0; clip-path: inset(0 100% 0 0 round 18px); } }
 @keyframes crown { 50% { box-shadow: 0 0 0 3px var(--lav), 0 0 0 18px rgb(169 154 251 / 0.3); } }
 
 /* la vía brilla mientras avanza */
 .track::after { transition: width 0.6s var(--ease); box-shadow: 0 0 12px 1px rgb(122 79 217 / 0.4); }
 .track-time::after { box-shadow: 0 0 14px 2px rgb(169 154 251 / 0.55); }
 /* hacia adelante, la parada se enciende cuando llega la línea */
-.js [data-tabs][data-dir="fwd"] .track [role="tab"][aria-selected="true"] .stop { transition-delay: 0.18s; }
+.js [data-tabs][data-dir="fwd"] .track [role="tab"][aria-selected="true"] .stop { transition-delay: 0.1s; }
 /* la parada destino rebota y suelta un anillo */
 .stop { position: relative; }
 .stop::after {
@@ -1046,7 +1051,24 @@ h2.rv.in { color: inherit; filter: none; }
   border: 2px solid var(--violet); opacity: 0;
 }
 .track-time .stop::after { border-color: var(--lav); }
-.js [data-tabs][data-dir] .track [role="tab"][aria-selected="true"] .stop { animation: stop-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s backwards; }
-.js [data-tabs][data-dir] .track [role="tab"][aria-selected="true"] .stop::after { animation: stop-ring 0.8s var(--ease) 0.2s; }
+.js [data-tabs][data-dir] .track [role="tab"][aria-selected="true"] .stop { animation: stop-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.06s backwards; }
+.js [data-tabs][data-dir] .track [role="tab"][aria-selected="true"] .stop::after { animation: stop-ring 0.8s var(--ease) 0.12s; }
 @keyframes stop-pop { from { scale: 0.82; } }
 @keyframes stop-ring { from { opacity: 0.8; scale: 1; } to { opacity: 0; scale: 1.9; } }
+
+/* los prompts y los criterios se abren con un fundido corto */
+.prompts details[open] > :not(summary), .alt-criteria[open] > :not(summary) { animation: open-in 0.4s var(--ease) backwards; }
+.prompts details[open] > dl { animation-delay: 0.06s; }
+@keyframes open-in { from { opacity: 0; translate: 0 -8px; } }
+
+/* Pruebas: las cinco personas aparecen una tras otra */
+.rv .people-row .ic { opacity: 0; scale: 0.6; transition: opacity 0.4s var(--ease), scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.rv.in .people-row .ic { opacity: 1; scale: 1; }
+.rv.in .people-row .ic:nth-child(2) { transition-delay: 0.33s; }
+.rv.in .people-row .ic:nth-child(3) { transition-delay: 0.41s; }
+.rv.in .people-row .ic:nth-child(4) { transition-delay: 0.49s; }
+.rv.in .people-row .ic:nth-child(5) { transition-delay: 0.57s; }
+.rv.in .people-row .ic:nth-child(1) { transition-delay: 0.25s; }
+
+/* la placa «Estás aquí» rebota al llegar a un capítulo */
+.js .chapter.is-here .plate-ic { animation: stop-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
