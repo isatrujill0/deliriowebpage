@@ -1072,3 +1072,15 @@ h2.rv.in { color: inherit; filter: none; }
 
 /* la placa «Estás aquí» rebota al llegar a un capítulo */
 .js .chapter.is-here .plate-ic { animation: stop-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* Portada: la flecha de «Recorrer el proyecto» invita a bajar, una sola vez */
+.js .hero .actions .btn-lav .ic { animation: nudge 1s var(--ease) 2.2s; }
+@keyframes nudge { 35% { translate: 0 6px; } 70% { translate: 0 -1px; } }
+
+/* Cierre: la frase final se subraya con un trazo lavanda al llegar */
+.closing .mark {
+  background: linear-gradient(rgb(169 154 251 / 0.5), rgb(169 154 251 / 0.5)) 0 88% / 100% 0.3em no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.closing.rv .mark { background-size: 0 0.3em; transition: background-size 1.1s var(--ease) 0.5s; }
+.closing.rv.in .mark { background-size: 100% 0.3em; }
