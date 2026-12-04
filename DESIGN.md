@@ -145,6 +145,7 @@ Rectángulos redondeados de señal (de 14 a 24px), pastillas para botones y etiq
 - **Línea guía**: vía de 6px con relleno violeta que avanza con el scroll hasta la placa activa.
 - **Botones**: pastilla de 56px. Al pasar el cursor, un relleno se desliza de izquierda a derecha y la flecha se mueve hacia donde lleva (abajo, arriba o fuera).
 - **Recorrido por pasos** (`[data-tabs]`): paradas circulares sobre una vía que se llena hasta la parada actual, un panel por parada y botones anterior/siguiente. Responde a las flechas del teclado.
+- **Recorrido del proceso como diapositiva** (`#recorrido`): ocupa una pantalla bajo la barra, con las flechas junto a las etapas y un panel de altura fija, para presentarlo sin scroll. Las etapas 2 a 4 muestran las tres alternativas (render, por qué sí y por qué no). Con el recorrido en pantalla, las flechas del teclado avanzan; `#alternativas` lo abre en la etapa 4. En pantallas bajas se compacta.
 - **Tablero de directorio**: panel índigo con filas nombre / rol / estado (actores, equipo).
 - **Mosaico de fotos**: rejilla 1.35/1/1 con dos fotos altas; pie de foto como placa índigo; un clic abre el visor con anterior/siguiente.
 - **Pestañas de módulos**: botones grandes con pictograma; el seleccionado va en blanco y la pantalla entra deslizándose.

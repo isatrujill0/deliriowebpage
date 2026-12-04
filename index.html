@@ -233,7 +233,7 @@
       <h2 id="h-proceso">De NEXO a SYNK</h2>
       <p class="lead">NEXO imaginó un dispositivo autónomo con controles físicos. SYNK concentró la experiencia en una interfaz digital. Lo que entregamos es un prototipo de alta fidelidad para probar y mostrar la propuesta; el producto final es un dispositivo con la pantalla integrada.</p>
 
-      <div class="timeline" data-tabs>
+      <div class="timeline" id="recorrido" data-tabs>
         <div class="track track-time" role="tablist" aria-label="Etapas del proceso">
           <button role="tab" id="pt1" aria-controls="pp1" aria-selected="true" class="phase-start"><span class="phase-l">Exploración inicial</span><span class="stop"><span class="stop-num">1</span></span><span class="stop-label">Oportunidad</span></button>
           <button role="tab" id="pt2" aria-controls="pp2" aria-selected="false" tabindex="-1"><span class="stop"><span class="stop-num">2</span></span><span class="stop-label">NEXO</span></button>
@@ -244,21 +244,30 @@
           <button role="tab" id="pt7" aria-controls="pp7" aria-selected="false" tabindex="-1" class="phase-start"><span class="phase-l">Prototipado</span><span class="stop"><span class="stop-num">7</span></span><span class="stop-label">Modelado 3D</span></button>
           <button role="tab" id="pt8" aria-controls="pp8" aria-selected="false" tabindex="-1"><span class="stop"><span class="stop-num">8</span></span><span class="stop-label">Prototipo y pruebas</span></button>
         </div>
-        <div class="step" role="tabpanel" id="pp1" aria-labelledby="pt1">
-          <div class="step-copy"><span class="tag tag-phase">Exploración inicial</span><h3 class="step-title">Oportunidad</h3><p>Se identificó la oportunidad: experiencias de hospitalización marcadas por desconexión del entorno y de la familia.</p></div>
-          
+        <div class="step step-has-media" role="tabpanel" id="pp1" aria-labelledby="pt1">
+          <div class="step-copy"><span class="tag tag-phase">Exploración inicial</span><h3 class="step-title">Oportunidad</h3><p>Hospitalizaciones marcadas por la desconexión: del entorno y de la familia.</p></div>
+          <ul class="step-tiles"><li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><b>Desconexión del entorno</b><span>Perder la noción de dónde se está y qué está pasando.</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><b>Lejos de la familia</b><span>Poco contacto con las personas cercanas durante la hospitalización.</span></li></ul>
         </div>
         <div class="step step-has-media" role="tabpanel" id="pp2" aria-labelledby="pt2">
-          <div class="step-copy"><span class="tag tag-phase">Exploración inicial</span><h3 class="step-title">NEXO</h3><p>Primera propuesta: dispositivo independiente con pantalla integrada, controles físicos, volumen, reproducción y pausa, notificaciones y altavoz.</p></div>
-          <figure class="step-media"><img src="assets/img/nexo.webp" width="1000" height="666" loading="lazy" alt="Imagen conceptual de NEXO sobre una mesa de noche de hospital: un dispositivo blanco con pantalla que muestra la fecha, la hora, la ubicación en la UCI y una foto de familia, con botones físicos de reproducir, pausar y una campana."><figcaption>Exploración inicial de NEXO: pantalla integrada, controles físicos y altavoz.</figcaption></figure>
+          <div class="step-copy"><span class="tag tag-phase">Alternativa 1</span><h3 class="step-title">NEXO</h3><p>Un indicador de tiempo y lugar: pantalla con la fecha, la hora y dónde está la persona, más botones físicos y altavoz.</p>
+            <dl class="alt-why"><div class="why-yes"><dt><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Aportó</dt><dd><ul><li>La idea base: orientar en tiempo y lugar.</li><li>Acercar a la familia con fotos y mensajes.</li></ul></dd></div></dl></div>
+          <figure class="step-media"><button class="zoom step-zoom" type="button" data-zoom="assets/img/alt-1-nexo.webp" data-cap="Alternativa 1 · NEXO: indicador de tiempo y lugar, con pantalla estática y botones físicos."><img src="assets/img/alt-1-nexo.webp" width="877" height="805" loading="lazy" alt="Render de NEXO: un dispositivo color crema con franja verde, una luz cálida arriba y botones físicos de reproducir, pausar y campana. La pantalla muestra la fecha, la hora, la ubicación en la UCI, una foto de familia y un mensaje."><span class="alt-stamp">Alternativa 1</span></button></figure>
         </div>
-        <div class="step" role="tabpanel" id="pp3" aria-labelledby="pt3">
-          <div class="step-copy"><span class="tag tag-phase">Exploración inicial</span><h3 class="step-title">Replanteamiento</h3><p>Se revisó el concepto y se replanteó la solución.</p></div>
-          
+        <div class="step step-has-media" role="tabpanel" id="pp3" aria-labelledby="pt3">
+          <div class="step-copy"><span class="tag tag-phase">Alternativa 2</span><h3 class="step-title">Replanteamiento</h3>
+            <dl class="alt-why"><div class="why-no"><dt><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Por qué no NEXO</dt><dd><ul><li>Sus colores no transmitían calma ni acompañamiento.</li><li>Pantalla estática, sin actividades ni gustos.</li></ul></dd></div><div class="why-yes"><dt><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Nace SYNK</dt><dd><ul><li>Nombre, interfaz integrada e identidad visual.</li><li>Soporte removible: dispositivo o tablet.</li></ul></dd></div></dl></div>
+          <figure class="step-media"><button class="zoom step-zoom" type="button" data-zoom="assets/img/alt-2-synk-desmontable.webp" data-cap="Alternativa 2 · SYNK con soporte desmontable: carcasa rectangular; sin el soporte queda como tablet."><img src="assets/img/alt-2-synk-desmontable.webp" width="940" height="702" loading="lazy" alt="Render de la alternativa 2: una carcasa blanca rectangular con el nombre SYNK, botones de volumen y reproducción, y un soporte trasero. La pantalla muestra la interfaz morada de SYNK con sus cuatro módulos."><span class="alt-stamp">Alternativa 2</span></button></figure>
         </div>
-        <div class="step" role="tabpanel" id="pp4" aria-labelledby="pt4">
-          <div class="step-copy"><span class="tag tag-phase">Desarrollo</span><h3 class="step-title">Evolución a SYNK</h3><p>La experiencia pasó a concentrarse en una interfaz digital en pantalla. El producto propuesto integra la pantalla en el dispositivo; para el prototipo de alta fidelidad se usa un iPad Air de 11″ en horizontal dentro de una estructura impresa en 3D.</p></div>
-          
+        <div class="step step-has-media" role="tabpanel" id="pp4" aria-labelledby="pt4">
+          <div class="step-copy"><span class="tag tag-phase">Alternativa 3 · elegida</span><h3 class="step-title">Evolución a SYNK</h3>
+            <dl class="alt-why"><div class="why-no"><dt><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Por qué no la 2</dt><dd><ul><li>Dos usos a medias: tablet y dispositivo.</li><li>Fabricación más compleja.</li></ul></dd></div><div class="why-yes"><dt><svg class="ic" aria-hidden="true"><use href="#i-tick"/></svg>Por qué la 3</dt><dd><ul><li>Carcasa de una pieza: estable, sin partes sueltas.</li><li>Conserva la interfaz de la 2.</li><li>Más clara, accesible y viable de prototipar.</li></ul></dd></div></dl>
+            <ol class="alt-path" aria-label="Las tres alternativas">
+              <li><button type="button" data-go="1"><img src="assets/img/alt-1-nexo.webp" width="877" height="805" alt="" loading="lazy"><span>1 · NEXO</span></button></li>
+              <li><button type="button" data-go="2"><img src="assets/img/alt-2-synk-desmontable.webp" width="940" height="702" alt="" loading="lazy"><span>2 · Desmontable</span></button></li>
+              <li class="is-chosen"><span class="alt-path-now"><img src="assets/img/alt-3-synk-rigida.webp" width="1097" height="785" alt="" loading="lazy"><span>3 · Rígida</span></span></li>
+            </ol>
+          </div>
+          <figure class="step-media"><button class="zoom step-zoom is-chosen" type="button" data-zoom="assets/img/alt-3-synk-rigida.webp" data-cap="Alternativa 3 · SYNK rígida, la elegida: carcasa fluida con la parte trasera de una sola pieza."><img src="assets/img/alt-3-synk-rigida.webp" width="1097" height="785" loading="lazy" alt="Render de la alternativa 3: una carcasa blanca de formas más suaves, con la parte trasera de una sola pieza, una luz lavanda en la base, botones de volumen, reproducción y una campana. La pantalla muestra la interfaz morada de SYNK."><span class="alt-stamp">Elegida</span></button></figure>
         </div>
         <div class="step step-has-media" role="tabpanel" id="pp5" aria-labelledby="pt5">
           <div class="step-copy"><span class="tag tag-phase">Desarrollo</span><h3 class="step-title">Identidad visual</h3><p>Se definió la identidad azul-violeta, con gradientes y superficies translúcidas.</p></div>
@@ -279,50 +288,8 @@
         <div class="step-nav"><button class="btn-round" type="button" data-prev aria-label="Etapa anterior"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button><button class="btn-round" type="button" data-next aria-label="Etapa siguiente"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>
       </div>
 
-      <div class="alts-slide" id="alternativas">
-        <div class="alts-head">
-          <h3>Tres alternativas, una elegida</h3>
-          <p class="fine">Renders del equipo, en el orden en que se pensaron. La 3 es la base del prototipo impreso.</p>
-        </div>
-        <ol class="alts">
-        <li class="alt">
-          <button class="zoom alt-img" type="button" data-zoom="assets/img/alt-1-nexo.webp" data-cap="Alternativa 1 · NEXO: indicador de tiempo y lugar, con pantalla estática y botones físicos.">
-            <img src="assets/img/alt-1-nexo.webp" width="877" height="805" loading="lazy" alt="Render de NEXO: un dispositivo color crema con franja verde, una luz cálida arriba y botones físicos de reproducir, pausar y campana. La pantalla muestra la fecha, la hora, la ubicación en la UCI, una foto de familia y un mensaje.">
-            <span class="alt-stamp">Descartada</span>
-          </button>
-          <div class="alt-body">
-            <p class="alt-k"><span class="alt-n">1</span>NEXO</p>
-            <h4>Indicador de tiempo y lugar</h4>
-            <dl class="alt-why"><div class="why-yes"><dt><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Aportó</dt><dd><ul><li>La idea: orientar en tiempo y lugar.</li></ul></dd></div><div class="why-no"><dt><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Por qué no</dt><dd><ul><li>Sus colores no transmitían calma ni acompañamiento.</li><li>Pantalla estática, sin actividades ni gustos.</li></ul></dd></div></dl>
-          </div>
-        </li>
-        <li class="alt">
-          <button class="zoom alt-img" type="button" data-zoom="assets/img/alt-2-synk-desmontable.webp" data-cap="Alternativa 2 · SYNK con soporte desmontable: carcasa rectangular; sin el soporte queda como tablet.">
-            <img src="assets/img/alt-2-synk-desmontable.webp" width="940" height="702" loading="lazy" alt="Render de la alternativa 2: una carcasa blanca rectangular con el nombre SYNK, botones de volumen y reproducción, y un soporte trasero. La pantalla muestra la interfaz morada de SYNK con sus cuatro módulos.">
-            <span class="alt-stamp">Descartada</span>
-          </button>
-          <div class="alt-body">
-            <p class="alt-k"><span class="alt-n">2</span>SYNK desmontable</p>
-            <h4>Interfaz nueva, soporte removible</h4>
-            <dl class="alt-why"><div class="why-yes"><dt><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Aportó</dt><dd><ul><li>Nombre, interfaz e identidad visual.</li></ul></dd></div><div class="why-no"><dt><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Por qué no</dt><dd><ul><li>Dos usos a medias: tablet y dispositivo.</li><li>Fabricación más compleja.</li></ul></dd></div></dl>
-          </div>
-        </li>
-        <li class="alt is-chosen">
-          <button class="zoom alt-img" type="button" data-zoom="assets/img/alt-3-synk-rigida.webp" data-cap="Alternativa 3 · SYNK rígida, la elegida: carcasa fluida con la parte trasera de una sola pieza.">
-            <img src="assets/img/alt-3-synk-rigida.webp" width="1097" height="785" loading="lazy" alt="Render de la alternativa 3: una carcasa blanca de formas más suaves, con la parte trasera de una sola pieza, una luz lavanda en la base, botones de volumen, reproducción y una campana. La pantalla muestra la interfaz morada de SYNK.">
-            <span class="alt-stamp">Elegida</span>
-          </button>
-          <div class="alt-body">
-            <p class="alt-k"><span class="alt-n">3</span>SYNK rígida</p>
-            <h4>Una sola pieza, junto a la cama</h4>
-            <dl class="alt-why"><div class="why-yes"><dt><svg class="ic" aria-hidden="true"><use href="#i-tick"/></svg>Por qué sí</dt><dd><ul><li>Carcasa de una pieza: estable, sin partes sueltas.</li><li>Conserva la interfaz de la 2.</li><li>Más clara, accesible y viable de prototipar.</li></ul></dd></div></dl>
-          </div>
-        </li>
-        </ol>
-      </div>
-
       <details class="alt-criteria">
-        <summary><span>Ver la comparación por criterios</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <summary><span>Comparar las tres alternativas por criterios</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
         <p class="fine">Lectura cualitativa del equipo, no una matriz formal de evaluación.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Comparación de las tres alternativas por criterios">
           <table class="compare">

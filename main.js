@@ -118,6 +118,35 @@
     select(Math.max(0, idx()), false, false);
   });
 
+  /* ---------- Recorrido como presentación ---------- */
+  const tl = $('#recorrido');
+  if (tl) {
+    const tlTabs = $$('[role="tab"]', tl);
+    // las imágenes de las etapas ocultas se cargan antes de llegar, para que no parpadeen
+    new IntersectionObserver((es, ob) => {
+      if (es.some((e) => e.isIntersecting)) { $$('img[loading="lazy"]', tl).forEach((i) => (i.loading = 'eager')); ob.disconnect(); }
+    }, { rootMargin: '800px 0px' }).observe(tl);
+    // las miniaturas de la etapa 4 llevan a la alternativa
+    $$('[data-go]', tl).forEach((b) => b.addEventListener('click', () => tlTabs[+b.dataset.go].click()));
+    // con el recorrido en pantalla, las flechas del teclado (o un control de presentación) avanzan
+    document.addEventListener('keydown', (e) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.target.closest('[role="tablist"], input, textarea, select, dialog')) return;
+      const r = tl.getBoundingClientRect();
+      if (r.top > innerHeight * 0.5 || r.bottom < innerHeight * 0.5) return;
+      const btn = e.key === 'ArrowRight' ? $('[data-next]', tl) : e.key === 'ArrowLeft' ? $('[data-prev]', tl) : null;
+      if (btn && !btn.disabled) { e.preventDefault(); btn.click(); }
+    });
+    // #alternativas abre el recorrido en la etapa de las alternativas
+    const fromHash = () => {
+      if (location.hash !== '#alternativas') return;
+      tlTabs[3].click();
+      tl.scrollIntoView({ behavior: 'instant' });
+    };
+    addEventListener('hashchange', fromHash);
+    fromHash();
+  }
+
   /* ---------- Pines de la portada ---------- */
   const pins = $$('.pin');
   const items = $$('.legend li');
@@ -168,7 +197,7 @@
     $('.lb-prev', box).hidden = $('.lb-next', box).hidden = group.length < 2;
   }
   $$('.zoom').forEach((z) => z.addEventListener('click', () => {
-    group = $$('.zoom', z.closest('.gallery, .screens, .alts'));
+    group = $$('.zoom', z.closest('.gallery, .screens, .alts, .timeline'));
     show(group.indexOf(z));
     box.showModal();
   }));
