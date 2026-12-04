@@ -11,7 +11,7 @@
 <meta property="og:image" content="assets/img/app-inicio.webp">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -504,6 +504,7 @@
       <h2 id="h-ia">La IA como herramienta, las decisiones del equipo</h2>
       <p class="lead">Se usaron ChatGPT y Claude como apoyo en exploración visual, estructura de funcionalidades, documentación y desarrollo. El equipo definió y eligió la dirección final.</p>
 
+      <h3 class="prompts-h">Concepto, identidad y prototipo físico</h3>
       <div class="prompts">
         <details>
           <summary><span class="p-n">Prompt 1</span><span class="p-t">Identidad visual y lenguaje gráfico</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
@@ -548,6 +549,47 @@
             <p><b>2. Make the back of the device more rounded.</b> I showed the current model to my professor, and he suggested making the back section of the device more rounded and ergonomic. I have attached a side-view reference image to illustrate the shape I have in mind. Please use it to understand the intended curvature and modify the back geometry accordingly. The goal is to create a smoother, more rounded transition along the rear part of the casing, rather than keeping the current flatter, more angular appearance».</p>
           </blockquote>
           <dl><div><dt>Etapa</dt><dd>Iteración del modelo 3D</dd></div><div><dt>Tipo de apoyo</dt><dd>Modificación del modelo existente</dd></div><div><dt>Decisión humana</dt><dd>Conservar la esquina de texto ya impresa, corregir el espacio de la cámara y redondear la parte trasera por sugerencia del profesor</dd></div></dl>
+        </details>
+      </div>
+
+      <h3 class="prompts-h">Construcción de la app y de esta página</h3>
+      <p class="prompts-note">La app y esta página se construyeron con Claude Code. Estos son los pedidos que más cambiaron el resultado. Los de la app se tomaron de la bitácora de desarrollo (<a href="https://github.com/isatrujill0/Delirio/blob/main/CAMBIOS.md" target="_blank" rel="noopener">CAMBIOS.md</a>); los de la página son los mensajes originales, sin las partes repetidas.</p>
+      <div class="prompts">
+        <details>
+          <summary><span class="p-n">Prompt 15</span><span class="p-t">La app funcional a partir de las referencias</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <blockquote>«Con estas imágenes de referencia de Inicio, Mi gente, Mi mundo y Mi cuidado, construye la app como un prototipo funcional para un iPad Air de 11 pulgadas en horizontal (1180 × 820). La usa una persona hospitalizada en la UCI: tiene que ver de un vistazo qué día y hora es, dónde está y quién la acompaña. Mantén la identidad violeta de las referencias, botones grandes y poco texto. Que la música suene de verdad, que lo que se registre quede guardado en el iPad y que los datos de ejemplo se marquen como ejemplo».</blockquote>
+          <dl><div><dt>Etapa</dt><dd>Desarrollo de la app</dd></div><div><dt>Tipo de apoyo</dt><dd>Programación del prototipo con Claude Code</dd></div><div><dt>Decisión humana</dt><dd>Paciente en UCI como usuario principal, los cuatro módulos y la identidad violeta</dd></div></dl>
+          <p class="p-src">Bitácora CAMBIOS.md · 20 de noviembre de 2026</p>
+        </details>
+        <details>
+          <summary><span class="p-n">Prompt 16</span><span class="p-t">Mi gente con nuestra familia, como WhatsApp</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <blockquote>«Cambia la familia de ejemplo por la nuestra: la paciente es Leslie y sus contactos son Mamá, Papá, Rafa, Karen y Bryan, con las fotos que te paso; tenemos su permiso. Haz que Mi gente funcione como WhatsApp: al tocar a una persona, Mensajes y Videollamada, con un chat de audios, fotos y emojis. En Inicio, que se vea la foto de la familia y el aviso de mensajes nuevos».</blockquote>
+          <dl><div><dt>Etapa</dt><dd>Conexión familiar</dd></div><div><dt>Tipo de apoyo</dt><dd>Programación y adaptación de contenidos</dd></div><div><dt>Decisión humana</dt><dd>Familia de ejemplo, permiso de las fotos y que Mi gente se parezca a algo que la familia ya conoce</dd></div></dl>
+          <p class="p-src">Bitácora CAMBIOS.md · 21 de noviembre de 2026</p>
+        </details>
+        <details>
+          <summary><span class="p-n">Prompt 17</span><span class="p-t">Juego «Vuelo del colibrí», con la cabeza</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <blockquote>«Quiero un juego de estimulación facial, además de los táctiles: un colibrí que vuela entre arcos de flores y que la paciente guía subiendo o bajando la cabeza frente a la cámara. Tiene que ser lento y con aberturas amplias, pensado para alguien en la UCI. La imagen de la cámara no se graba ni se envía. Si no hay cámara, que se pueda jugar con el dedo».</blockquote>
+          <dl><div><dt>Etapa</dt><dd>Mi mundo</dd></div><div><dt>Tipo de apoyo</dt><dd>Programación con detección de la cara dentro del iPad</dd></div><div><dt>Decisión humana</dt><dd>La idea del juego, su ritmo y la regla de privacidad</dd></div></dl>
+          <p class="p-src">Bitácora CAMBIOS.md · 24 de noviembre de 2026</p>
+        </details>
+        <details>
+          <summary><span class="p-n">Prompt 18</span><span class="p-t">La campana llama a la enfermera</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <blockquote>«La campana de la barra de abajo ya no debe abrir las notificaciones: sirve para llamar a la enfermera. Que abra un botón grande y motivos opcionales: tengo dolor, necesito ir al baño, tengo sed o hambre, me siento mal, otra cosa. Mientras el llamado esté activo, la campana se pone roja en todas las secciones. Los avisos pasan a la barra de arriba».</blockquote>
+          <dl><div><dt>Etapa</dt><dd>Mi cuidado y seguridad</dd></div><div><dt>Tipo de apoyo</dt><dd>Programación de la función</dd></div><div><dt>Decisión humana</dt><dd>Qué hace la campana y los motivos. Se marca como demostración porque aún no se conecta con la clínica</dd></div></dl>
+          <p class="p-src">Bitácora CAMBIOS.md · 26 de noviembre de 2026</p>
+        </details>
+        <details>
+          <summary><span class="p-n">Prompt 19</span><span class="p-t">Rediseño de esta página</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <blockquote>«Este archivo es un diseño que hicieron, pero me parece muy feo. Con ese diseño igual se puede ver para qué sirve la página web. Lo que vas a hacer es adaptarla teniendo en cuenta el repositorio de Delirio, o sea, lo que nosotros hicimos para ese proyecto, y la vas a mejorar, que no sea como AI slop».</blockquote>
+          <dl><div><dt>Etapa</dt><dd>Página de presentación</dd></div><div><dt>Tipo de apoyo</dt><dd>Rediseño y programación de la página</dd></div><div><dt>Decisión humana</dt><dd>Conservar todo el contenido y usar la identidad real de la app</dd></div></dl>
+          <p class="p-src">Mensaje original · 3 de diciembre de 2026</p>
+        </details>
+        <details>
+          <summary><span class="p-n">Prompt 20</span><span class="p-t">Página y app con la misma identidad</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <blockquote>«Me gustaría que le pusieras a la página ese mismo estilo dinámico en el que se van moviendo unos pequeños destellos, y el color, que es como un degradado de morados, igualito al de la aplicación, pero aplicado a la página web, para que se vea que las dos tienen coherencia».</blockquote>
+          <dl><div><dt>Etapa</dt><dd>Página de presentación</dd></div><div><dt>Tipo de apoyo</dt><dd>Ajuste visual a partir de la app</dd></div><div><dt>Decisión humana</dt><dd>Que la página se vea como parte del mismo sistema que la app</dd></div></dl>
+          <p class="p-src">Mensaje original · 3 de diciembre de 2026</p>
         </details>
       </div>
       <p class="decided"><strong>Lo que decidió el equipo:</strong> nombre y eslogan, paleta, identidad visual, módulos, familia de ejemplo, funcionalidades, configuración del soporte, materiales y dirección general.</p>
@@ -602,6 +644,6 @@
   <button class="lb-btn lb-close" type="button" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
 </dialog>
 
-<script src="main.js?v=10" defer></script>
+<script src="main.js?v=11" defer></script>
 </body>
 </html>
