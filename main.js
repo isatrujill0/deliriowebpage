@@ -56,6 +56,34 @@
     zone.prepend(layer);
   });
 
+  /* ---------- Transiciones al bajar ---------- */
+  // Solo con JS y sin «reducir movimiento»: sin ellas, todo se ve desde el principio.
+  if (!reduce && 'IntersectionObserver' in window) {
+    const groups = '.chips, .board, .prompts, .gallery, .screens, .evidence, .crit, .todo, .refs, .spec';
+    const seen = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      seen.unobserve(e.target);
+    }), { rootMargin: '0px 0px -10% 0px' });
+    const watch = (el, cls) => {
+      // lo que ya está en pantalla al cargar (por ejemplo, al abrir un enlace con #) no se anima
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight * 0.9 && r.bottom > 0) return;
+      el.classList.add(cls);
+      seen.observe(el);
+    };
+    $$('.chapter .body > *').forEach((el) => {
+      if (el.matches(groups)) return;
+      watch(el, 'rv');
+    });
+    $$(groups.split(', ').map((g) => '.chapter ' + g).join(', ')).forEach((g) => {
+      [...g.children].forEach((c, i) => c.style.setProperty('--i', i));
+      watch(g, 'rv-group');
+    });
+    $$('.chapter .device').forEach((d) => watch(d, 'rv-shine'));
+    $$('.chapter.z-indigo, .chapter.z-blue, .chapter.z-deep').forEach((c) => watch(c, 'rv-sky'));
+  }
+
   /* ---------- Directorio y «Estás aquí» ---------- */
   const chapters = $$('.chapter');
   const links = $$('.dir-list a');
