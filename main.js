@@ -10,7 +10,7 @@
     const layer = document.createElement('div');
     layer.className = 'fx sparks';
     layer.setAttribute('aria-hidden', 'true');
-    const n = zone.classList.contains('hero') ? 46 : Math.min(40, Math.round(zone.offsetHeight / 70));
+    const n = zone.classList.contains('hero') ? 32 : Math.min(24, Math.round(zone.offsetHeight / 110));
     for (let i = 0; i < n; i++) {
       const s = document.createElement('i');
       const star = rnd() < 0.45;
@@ -42,7 +42,7 @@
     const layer = document.createElement('div');
     layer.className = 'fx fireflies';
     layer.setAttribute('aria-hidden', 'true');
-    const n = hero ? 16 : Math.min(16, Math.round(zone.offsetHeight / 120));
+    const n = hero ? 12 : Math.min(10, Math.round(zone.offsetHeight / 160));
     for (let i = 0; i < n; i++) {
       const f = document.createElement('span');
       f.className = 'firefly';
@@ -55,6 +55,12 @@
     }
     zone.prepend(layer);
   });
+
+  /* El ambiente solo se anima en la zona que está en pantalla: fuera de ella se apaga y no gasta. */
+  if ('IntersectionObserver' in window) {
+    const awake = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('fx-idle', !e.isIntersecting)), { rootMargin: '200px 0px' });
+    $$('.hero, .z-indigo, .z-blue, .z-deep').forEach((z) => awake.observe(z));
+  }
 
   /* ---------- Transiciones al bajar ---------- */
   // Solo con JS y sin «reducir movimiento»: sin ellas, todo se ve desde el principio.
@@ -102,19 +108,29 @@
     if (e.target.closest('a')) { list.classList.remove('is-open'); hereBtn.setAttribute('aria-expanded', 'false'); }
   });
 
-  const plateTop = () => parseFloat(getComputedStyle($('.plate')).top) || 96;
+  // las medidas se leen una vez (y al cambiar el tamaño), no en cada cuadro del scroll
+  let plateY = 96, starts = [], gTop = 0, gH = 1;
+  function measure() {
+    plateY = parseFloat(getComputedStyle($('.plate')).top) || 96;
+    starts = chapters.map((c) => c.offsetTop + route.offsetTop);
+    gTop = route.offsetTop + guide.offsetTop;
+    gH = guide.offsetHeight || 1;
+  }
 
   function layoutGuide() {
     const first = $('.plate', chapters[0]);
     const off = chapters[0].offsetTop + first.offsetTop + first.offsetHeight / 2;
     guide.style.setProperty('--guide-top', off + 'px');
+    measure();
   }
+  // si algo cambia de alto (un prompt que se abre, una imagen, la fuente), se vuelve a medir
+  if ('ResizeObserver' in window) new ResizeObserver(() => { layoutGuide(); onScroll(); }).observe(document.body);
 
   function onScroll() {
-    const marker = scrollY + plateTop() + 27;
+    const marker = scrollY + plateY + 27;
     // capítulo actual: el último cuyo inicio ya pasó la placa
     let active = null;
-    for (const c of chapters) if (c.offsetTop + route.offsetTop <= marker + 40) active = c;
+    chapters.forEach((c, i) => { if (starts[i] <= marker + 40) active = c; });
     if (active !== current) {
       current = active;
       chapters.forEach((c) => c.classList.toggle('is-here', c === active));
@@ -122,8 +138,7 @@
       links.forEach((a) => a.hasAttribute('aria-current') && a.setAttribute('aria-current', 'location'));
       hereLabel.textContent = active ? active.dataset.name : 'Inicio';
     }
-    const gTop = route.offsetTop + guide.offsetTop;
-    const p = Math.min(1, Math.max(0, (marker - gTop) / guide.offsetHeight));
+    const p = Math.min(1, Math.max(0, (marker - gTop) / gH));
     guide.style.setProperty('--p', p.toFixed(4));
   }
 

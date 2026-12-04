@@ -208,8 +208,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @keyframes firefly-sway { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
 
 .petals { inset: auto 0 0 0; height: 26%; opacity: 0.45; }
-.petals svg { width: 100%; height: 100%; display: block; }
-.petal-a, .petal-b, .petal-c, .petal-d { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 11s ease-in-out infinite alternate; }
+.petals svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.petals .petals-defs { width: 0; height: 0; }
+/* el giro nace en la base de cada pétalo (su centro en el ancho del dibujo) */
+.petal-a, .petal-b, .petal-c, .petal-d { transform-origin: 12.5% 100%; animation: sway 11s ease-in-out infinite alternate; }
+.petal-b { transform-origin: 39% 100%; }
+.petal-c { transform-origin: 66.7% 100%; }
+.petal-d { transform-origin: 89% 100%; }
 .petal-b { animation-duration: 14s; animation-delay: -5s; }
 .petal-c { animation-duration: 12.5s; animation-delay: -9s; }
 .petal-d { animation-duration: 15s; animation-delay: -3s; }
@@ -1097,13 +1102,17 @@ h2.rv.in { color: inherit; filter: none; }
 }
 .intro-mark { display: flex; flex-direction: column; align-items: center; font-weight: 700; font-size: clamp(4.2rem, 12vw, 8.5rem); line-height: 0.9; letter-spacing: 0.1em; padding-left: 0.1em; }
 .intro-mark svg { width: 1.7em; height: auto; margin-bottom: 0.06em; fill: none; stroke: var(--lav); stroke-width: 2.6; stroke-linecap: round; }
-.intro-mark path { stroke-dasharray: 70; animation: draw 0.7s var(--ease) 0.05s backwards; }
-.intro-mark span { animation: intro-in 0.6s var(--ease) backwards; }
-.intro-slogan { margin: 0; font-size: clamp(1.1rem, 2.2vw, 1.6rem); font-weight: 300; color: #e6e1ff; animation: intro-in 0.6s var(--ease) 0.2s backwards; }
-@keyframes intro-in { from { opacity: 0; translate: 0 12px; scale: 0.98; filter: blur(6px); } }
-.intro-out .intro { pointer-events: none; animation: intro-out 0.45s ease-in forwards; }
-.intro-out .intro-mark, .intro-out .intro-slogan { transition: scale 0.45s ease-in; scale: 1.04; }
+.intro-mark path { stroke-dasharray: 70; animation: draw 1.1s cubic-bezier(0.45, 0, 0.2, 1) 0.15s backwards; }
+.intro-mark span { animation: intro-in 1s cubic-bezier(0.25, 0.1, 0.25, 1) backwards; }
+.intro-slogan { margin: 0; font-size: clamp(1.1rem, 2.2vw, 1.6rem); font-weight: 300; color: #e6e1ff; animation: intro-in 1s cubic-bezier(0.25, 0.1, 0.25, 1) 0.45s backwards; }
+@keyframes intro-in { from { opacity: 0; translate: 0 16px; scale: 0.97; filter: blur(8px); } }
+.intro-out .intro { pointer-events: none; animation: intro-out 0.85s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+.intro-out .intro-mark, .intro-out .intro-slogan { transition: scale 0.85s cubic-bezier(0.4, 0, 0.2, 1), filter 0.85s ease-in; scale: 1.06; filter: blur(3px); }
 @keyframes intro-out { to { opacity: 0; visibility: hidden; } }
 /* la portada espera a que termine la entrada para hacer su propia entrada */
 .intro-play .hero, .intro-play .hero * { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) { .intro { display: none !important; } }
+
+/* ---------- Rendimiento ---------- */
+/* el ambiente de una zona fuera de pantalla se apaga: sin capas ni animaciones que pintar */
+.fx-idle > .fx { display: none; }
