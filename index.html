@@ -11,7 +11,7 @@
 <meta property="og:image" content="assets/img/app-inicio.webp">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -239,8 +239,6 @@
           <button role="tab" id="pt2" aria-controls="pp2" aria-selected="false" tabindex="-1"><span class="stop"><span class="stop-num">2</span></span><span class="stop-label">NEXO</span></button>
           <button role="tab" id="pt3" aria-controls="pp3" aria-selected="false" tabindex="-1"><span class="stop"><span class="stop-num">3</span></span><span class="stop-label">Replanteamiento</span></button>
           <button role="tab" id="pt4" aria-controls="pp4" aria-selected="false" tabindex="-1" class="phase-start"><span class="phase-l">Desarrollo</span><span class="stop"><span class="stop-num">4</span></span><span class="stop-label">Evolución a SYNK</span></button>
-          <button role="tab" id="pt5" aria-controls="pp5" aria-selected="false" tabindex="-1"><span class="stop"><span class="stop-num">5</span></span><span class="stop-label">Identidad visual</span></button>
-          <button role="tab" id="pt6" aria-controls="pp6" aria-selected="false" tabindex="-1"><span class="stop"><span class="stop-num">6</span></span><span class="stop-label">Aplicación</span></button>
         </div>
         <div class="step step-has-media" role="tabpanel" id="pp1" aria-labelledby="pt1">
           <div class="step-copy"><span class="tag tag-phase">Exploración inicial</span><h3 class="step-title">Oportunidad</h3><p>Hospitalizaciones marcadas por la desconexión: del entorno y de la familia.</p></div>
@@ -266,14 +264,6 @@
             </ol>
           </div>
           <figure class="step-media"><button class="zoom step-zoom is-chosen" type="button" data-zoom="assets/img/alt-3-synk-rigida.webp" data-cap="Alternativa 3 · SYNK rígida, la elegida: carcasa fluida con la parte trasera de una sola pieza."><img src="assets/img/alt-3-synk-rigida.webp" width="1097" height="785" loading="lazy" alt="Render de la alternativa 3: una carcasa blanca de formas más suaves, con la parte trasera de una sola pieza, una luz lavanda en la base, botones de volumen, reproducción y una campana. La pantalla muestra la interfaz morada de SYNK."><span class="alt-stamp">Elegida</span></button></figure>
-        </div>
-        <div class="step step-has-media" role="tabpanel" id="pp5" aria-labelledby="pt5">
-          <div class="step-copy"><span class="tag tag-phase">Desarrollo</span><h3 class="step-title">Identidad visual</h3><p>Se definió la identidad azul-violeta, con gradientes y superficies translúcidas.</p></div>
-          <ul class="chips" aria-label="Paleta de SYNK"><li style="--c:#202A85"><span>#202A85</span></li><li style="--c:#303FA8"><span>#303FA8</span></li><li style="--c:#6475ED"><span>#6475ED</span></li><li style="--c:#A99AFB" class="on-light"><span>#A99AFB</span></li><li style="--c:#9A69EF"><span>#9A69EF</span></li><li style="--c:#F7F8FF" class="on-light"><span>#F7F8FF</span></li><li style="--c:#BFC7EA" class="on-light"><span>#BFC7EA</span></li></ul>
-        </div>
-        <div class="step step-has-media" role="tabpanel" id="pp6" aria-labelledby="pt6">
-          <div class="step-copy"><span class="tag tag-phase">Desarrollo</span><h3 class="step-title">Aplicación</h3><p>Se diseñó la aplicación en cuatro módulos.</p></div>
-          <figure class="step-media"><img src="assets/img/app-mundo.webp" width="1600" height="1112" loading="lazy" alt="Pantalla Mi mundo de la aplicación SYNK."><figcaption>Uno de los cuatro módulos: Mi mundo.</figcaption></figure>
         </div>
         <div class="step-nav"><button class="btn-round" type="button" data-prev aria-label="Etapa anterior"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button><button class="btn-round" type="button" data-next aria-label="Etapa siguiente"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>
       </div>
@@ -314,7 +304,8 @@
       </dl>
 
       <h3>Identidad visual</h3>
-      <p>Tranquilidad, confianza, cercanía y sofisticación tecnológica, con glassmorphism, soft UI, gradientes y ondas que representan la sincronía. La paleta está en la etapa 5 del proceso.</p>
+      <p>Tranquilidad, confianza, cercanía y sofisticación tecnológica, con glassmorphism, soft UI, gradientes y ondas que representan la sincronía.</p>
+      <ul class="chips" aria-label="Paleta de SYNK"><li style="--c:#202A85"><span>#202A85</span></li><li style="--c:#303FA8"><span>#303FA8</span></li><li style="--c:#6475ED"><span>#6475ED</span></li><li style="--c:#A99AFB" class="on-light"><span>#A99AFB</span></li><li style="--c:#9A69EF"><span>#9A69EF</span></li><li style="--c:#F7F8FF" class="on-light"><span>#F7F8FF</span></li><li style="--c:#BFC7EA" class="on-light"><span>#BFC7EA</span></li></ul>
     </div>
   </section>
 
@@ -608,6 +599,6 @@
   <button class="lb-btn lb-close" type="button" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
 </dialog>
 
-<script src="main.js" defer></script>
+<script src="main.js?v=6" defer></script>
 </body>
 </html>
