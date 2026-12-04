@@ -26,6 +26,36 @@
     zone.prepend(layer);
   });
 
+  /* ---------- Cielo según la hora, aurora y luciérnagas, como en la app ---------- */
+  const h = new Date().getHours();
+  document.documentElement.dataset.part = h < 5 ? 'madrugada' : h < 12 ? 'mañana' : h < 19 ? 'tarde' : 'noche';
+  seed = 11;
+  $$('.hero, .z-indigo, .z-blue, .z-deep').forEach((zone) => {
+    const hero = zone.classList.contains('hero');
+    if (!hero) {
+      const sky = document.createElement('div');
+      sky.className = 'fx aurora';
+      sky.setAttribute('aria-hidden', 'true');
+      sky.innerHTML = '<i class="aurora-a"></i><i class="aurora-b"></i><i class="aurora-c"></i>';
+      zone.prepend(sky);
+    }
+    const layer = document.createElement('div');
+    layer.className = 'fx fireflies';
+    layer.setAttribute('aria-hidden', 'true');
+    const n = hero ? 16 : Math.min(16, Math.round(zone.offsetHeight / 120));
+    for (let i = 0; i < n; i++) {
+      const f = document.createElement('span');
+      f.className = 'firefly';
+      // en la portada suben desde abajo; en los capítulos largos nacen a distintas alturas
+      f.style.cssText = `--x:${(3 + rnd() * 94).toFixed(1)}%;--y:${hero ? 100 : (25 + rnd() * 80).toFixed(1)}%;` +
+        `--size:${(4 + rnd() * 6).toFixed(1)}px;--rise:${(22 + rnd() * 16).toFixed(1)}s;--sway:${(5 + rnd() * 4).toFixed(1)}s;` +
+        `--d:${(-rnd() * 38).toFixed(1)}s;--glow:${(0.45 + rnd() * 0.4).toFixed(2)}`;
+      f.appendChild(document.createElement('i'));
+      layer.appendChild(f);
+    }
+    zone.prepend(layer);
+  });
+
   /* ---------- Directorio y «Estás aquí» ---------- */
   const chapters = $$('.chapter');
   const links = $$('.dir-list a');
