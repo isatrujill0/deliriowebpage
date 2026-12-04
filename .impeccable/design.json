@@ -1,0 +1,192 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-04T01:52:48.809802Z",
+ "title": "Design System: SYNK · presentación del proyecto",
+ "extensions": {
+  "colorMeta": {
+   "indigo": {
+    "role": "primary",
+    "displayName": "Índigo SYNK",
+    "tonalRamp": [
+     "#0c104c",
+     "#141a5c",
+     "#202a85",
+     "#303fa8",
+     "#4a58c4",
+     "#6475ed",
+     "#bfc7ea",
+     "#eceefb"
+    ]
+   },
+   "lav": {
+    "role": "accent",
+    "displayName": "Lavanda",
+    "tonalRamp": [
+     "#3b2a8a",
+     "#5e3bc4",
+     "#7a4fd9",
+     "#9a69ef",
+     "#a99afb",
+     "#c3b8fd",
+     "#d6cffe",
+     "#f1eeff"
+    ]
+   },
+   "violet": {
+    "role": "accent",
+    "displayName": "Violeta guía (AA con blanco)"
+   },
+   "paper": {
+    "role": "neutral",
+    "displayName": "Papel"
+   },
+   "plate-dark": {
+    "role": "surface",
+    "displayName": "Placa oscura"
+   }
+  },
+  "typographyMeta": {
+   "wordmark": {
+    "displayName": "Logotipo",
+    "purpose": "Solo la portada, con el arco de la marca encima."
+   },
+   "h2": {
+    "displayName": "Título de capítulo",
+    "purpose": "Una afirmación por capítulo."
+   },
+   "label": {
+    "displayName": "Etiqueta",
+    "purpose": "Necesidad, Oportunidad, Decisión del equipo; mayúsculas, violeta tinta."
+   }
+  },
+  "shadows": [
+   {
+    "name": "device",
+    "value": "0 40px 80px -36px rgb(0 0 0 / 0.85)",
+    "purpose": "Marco del dispositivo con la app."
+   },
+   {
+    "name": "lift",
+    "value": "0 22px 40px -26px rgb(32 42 133 / 0.45)",
+    "purpose": "Tarjetas al pasar el cursor."
+   }
+  ],
+  "motion": [
+   {
+    "name": "ease",
+    "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "purpose": "Todas las transiciones."
+   },
+   {
+    "name": "guide-fill",
+    "value": "scaleY por scroll",
+    "purpose": "La línea guía se llena hasta la placa activa."
+   },
+   {
+    "name": "button-sweep",
+    "value": "0.45s",
+    "purpose": "Relleno que se desliza en los botones."
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "menu",
+    "value": "1180px"
+   },
+   {
+    "name": "hero-stack",
+    "value": "980px"
+   },
+   {
+    "name": "rail-compact",
+    "value": "820px"
+   },
+   {
+    "name": "carousels",
+    "value": "760px"
+   },
+   {
+    "name": "mobile-hero",
+    "value": "640px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Botón principal",
+   "kind": "button",
+   "refersTo": "button-solid",
+   "description": "Acción principal en zonas claras; relleno violeta que se desliza al pasar el cursor.",
+   "html": "<a class=\"ds-btn\" href=\"#\"><span>Abrir la app</span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a>",
+   "css": ".ds-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:.6em;height:56px;padding:0 1.5em;border-radius:999px;background:#202a85;color:#fff;font:600 1rem Lexend,system-ui,sans-serif;text-decoration:none}.ds-btn::before{content:'';position:absolute;inset:0;z-index:-1;background:#7a4fd9;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1)}.ds-btn:hover::before,.ds-btn:focus-visible::before{transform:scaleX(1)}.ds-btn svg{transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-btn:hover svg{transform:translate(3px,-3px)}.ds-btn:focus-visible{outline:3px solid #7a4fd9;outline-offset:3px}"
+  },
+  {
+   "name": "Botón lavanda",
+   "kind": "button",
+   "refersTo": "button-lav",
+   "description": "Acción principal sobre índigo.",
+   "html": "<a class=\"ds-btn-lav\" href=\"#\">Recorrer el proyecto</a>",
+   "css": ".ds-btn-lav{display:inline-flex;align-items:center;height:56px;padding:0 1.5em;border-radius:999px;background:#a99afb;color:#202a85;font:600 1rem Lexend,system-ui,sans-serif;text-decoration:none;transition:background .3s}.ds-btn-lav:hover{background:#fff}.ds-btn-lav:focus-visible{outline:3px solid #a99afb;outline-offset:3px}"
+  },
+  {
+   "name": "Placa de capítulo",
+   "kind": "custom",
+   "refersTo": "plate-icon",
+   "description": "Señal fija en el riel; activa dice «Estás aquí».",
+   "html": "<div class=\"ds-plate is-here\"><span class=\"ds-plate-ic\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"/></svg></span><b>Contexto</b></div>",
+   "css": ".ds-plate{display:flex;align-items:center;gap:14px;font:700 1.05rem Lexend,system-ui,sans-serif;color:#141a5c}.ds-plate-ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:#fff;color:#202a85;border:2px solid #202a85;transition:background .4s,color .4s}.ds-plate.is-here .ds-plate-ic,.ds-plate:hover .ds-plate-ic{background:#7a4fd9;border-color:#7a4fd9;color:#fff}"
+  },
+  {
+   "name": "Etiqueta de evidencia",
+   "kind": "chip",
+   "refersTo": "tag-documental",
+   "description": "Documental (sólida) o Supuesto (punteada).",
+   "html": "<span class=\"ds-tag\">Documental</span> <span class=\"ds-tag ds-tag-sup\">Supuesto</span>",
+   "css": ".ds-tag{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;font:700 .78rem Lexend,system-ui,sans-serif;background:#202a85;color:#fff}.ds-tag-sup{background:transparent;color:#5e3bc4;border:1.5px dashed #5e3bc4}"
+  },
+  {
+   "name": "Directorio",
+   "kind": "nav",
+   "description": "Barra índigo con capítulos; el actual en lavanda.",
+   "html": "<nav class=\"ds-dir\"><a href=\"#\">Contexto</a><a href=\"#\" aria-current=\"location\">Proceso</a><a href=\"#\">Prototipo</a></nav>",
+   "css": ".ds-dir{display:flex;gap:2px;padding:12px;background:#202a85;border-radius:14px}.ds-dir a{height:40px;padding:0 12px;display:inline-flex;align-items:center;border-radius:999px;color:#dcd8ff;font:500 .88rem Lexend,system-ui,sans-serif;text-decoration:none;transition:background .25s}.ds-dir a:hover{background:rgb(255 255 255/.1);color:#fff}.ds-dir a[aria-current]{background:#a99afb;color:#202a85;font-weight:700}"
+  },
+  {
+   "name": "Parada del recorrido",
+   "kind": "custom",
+   "description": "Parada circular sobre la vía; seleccionada en violeta.",
+   "html": "<button class=\"ds-stop\" aria-selected=\"true\"><span>1</span></button> <button class=\"ds-stop\"><span>2</span></button>",
+   "css": ".ds-stop{width:58px;height:58px;border-radius:50%;border:2px solid #bfc7ea;background:#fff;color:#202a85;font:700 1rem Lexend,system-ui,sans-serif;cursor:pointer;transition:transform .35s,background .35s}.ds-stop:hover{border-color:#7a4fd9;transform:translateY(-3px)}.ds-stop[aria-selected=true]{background:#7a4fd9;border-color:#7a4fd9;color:#fff;transform:scale(1.1);box-shadow:0 0 0 8px rgb(154 105 239/.2)}"
+  }
+ ],
+ "narrative": {
+  "northStar": "Señalética de orientación",
+  "overview": "SYNK orienta a una persona hospitalizada; la página orienta a su lector como lo hace la señalética de un hospital: una línea guía continua, placas por capítulo y un directorio con «Estás aquí».",
+  "keyCharacteristics": [
+   "Campos de color planos de la paleta del equipo",
+   "Lexend como única voz",
+   "Capturas y fotos reales",
+   "Contenido largo por pasos"
+  ],
+  "rules": [
+   {
+    "name": "Una sola línea",
+    "body": "La línea guía es el único elemento que se mueve con el scroll.",
+    "section": "elevation"
+   },
+   {
+    "name": "Evidencia tipada",
+    "body": "Documental, Decisión del equipo y Supuesto nunca se mezclan.",
+    "section": "colors"
+   }
+  ],
+  "dos": [
+   "Usar material real y marcar lo demostrativo",
+   "Mostrar el texto largo por pasos"
+  ],
+  "donts": [
+   "No usar glassmorphism ni brillos de color",
+   "No poner etiquetas encima de los títulos"
+  ]
+ }
+}

@@ -1,0 +1,160 @@
+---
+name: SYNK · presentación del proyecto
+description: Señalética de orientación — una línea guía recorre la página y se detiene en cada capítulo.
+colors:
+  indigo: "#202a85"
+  blue: "#303fa8"
+  peri: "#6475ed"
+  lav: "#a99afb"
+  lav-soft: "#d6cffe"
+  violet: "#7a4fd9"
+  violet-ink: "#5e3bc4"
+  paper: "#f7f8ff"
+  tint: "#eceefb"
+  mist: "#bfc7ea"
+  line-soft: "#d9ddf5"
+  ink: "#141a5c"
+  ink-2: "#464c8c"
+  deep: "#141a5c"
+  plate-dark: "#2a3596"
+  device: "#0c104c"
+typography:
+  wordmark:
+    fontFamily: "Lexend, system-ui, sans-serif"
+    fontSize: "clamp(5.2rem, 13.5vw, 11.5rem)"
+    fontWeight: 700
+    lineHeight: 0.82
+    letterSpacing: "0.035em"
+  h2:
+    fontFamily: "Lexend, system-ui, sans-serif"
+    fontSize: "clamp(2.2rem, 4.6vw, 3.9rem)"
+    fontWeight: 700
+    lineHeight: 1.05
+    letterSpacing: "-0.025em"
+  h3:
+    fontFamily: "Lexend, system-ui, sans-serif"
+    fontSize: "clamp(1.3rem, 1.8vw, 1.6rem)"
+    fontWeight: 700
+    lineHeight: 1.2
+  lead:
+    fontFamily: "Lexend, system-ui, sans-serif"
+    fontSize: "clamp(1.1rem, 1.5vw, 1.3rem)"
+    fontWeight: 400
+    lineHeight: 1.6
+  body:
+    fontFamily: "Lexend, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.65
+  label:
+    fontFamily: "Lexend, system-ui, sans-serif"
+    fontSize: "0.74rem"
+    fontWeight: 700
+    letterSpacing: "0.07em"
+rounded:
+  chip: "8px"
+  sm: "14px"
+  md: "20px"
+  lg: "24px"
+  pill: "999px"
+spacing:
+  rail: "clamp(64px, 17vw, 250px)"
+  pad: "clamp(20px, 5vw, 72px)"
+  chapter: "clamp(80px, 9vw, 136px)"
+  h3-above: "clamp(64px, 7vw, 104px)"
+components:
+  button-lav:
+    backgroundColor: "{colors.lav}"
+    textColor: "{colors.indigo}"
+    rounded: "{rounded.pill}"
+    height: "56px"
+    padding: "0 1.5em"
+  button-solid:
+    backgroundColor: "{colors.indigo}"
+    textColor: "#ffffff"
+    rounded: "{rounded.pill}"
+    height: "56px"
+    padding: "0 1.5em"
+  button-solid-hover:
+    backgroundColor: "{colors.violet}"
+    textColor: "#ffffff"
+  plate-icon:
+    backgroundColor: "#ffffff"
+    textColor: "{colors.indigo}"
+    rounded: "16px"
+    size: "54px"
+  plate-icon-here:
+    backgroundColor: "{colors.violet}"
+    textColor: "#ffffff"
+  tag-documental:
+    backgroundColor: "{colors.indigo}"
+    textColor: "#ffffff"
+    rounded: "{rounded.pill}"
+    height: "28px"
+  module-tab-selected:
+    backgroundColor: "#ffffff"
+    textColor: "{colors.indigo}"
+    rounded: "18px"
+    height: "60px"
+---
+
+# SYNK · presentación del proyecto
+
+## Overview
+
+SYNK ayuda a orientarse a una persona hospitalizada; la página orienta a quien la lee del mismo modo que lo hace la señalética de un hospital. Una línea guía violeta baja por toda la página, desde la portada hasta las referencias, y en cada capítulo hay una placa con un pictograma que se queda fija mientras se lee esa parte. La placa activa se llena de color y dice «Estás aquí», y la barra superior funciona como el directorio del edificio. La portada es el momento más fuerte: el logotipo SYNK a escala de sala, sobre un campo índigo, junto a la captura real de la app anotada con pines numerados.
+
+El contenido se cuenta con material real (capturas de la app, fotos de la impresión 3D) y con componentes que se recorren por pasos, de modo que el texto largo aparece cuando se pide y no como un muro.
+
+## Colors
+
+Paleta del equipo como campos planos de señalética; cada capítulo es una zona de color entera.
+
+- **Índigo** `#202a85`: portada, barra de directorio, capítulos oscuros, placas de dato y tableros de directorio.
+- **Azul** `#303fa8`: la zona de la aplicación.
+- **Papel** `#f7f8ff` y **tinte** `#eceefb`: zonas claras de lectura.
+- **Lavanda** `#a99afb`: acción principal sobre índigo, pines, paradas seleccionadas en zonas oscuras.
+- **Violeta** `#7a4fd9`: la línea guía, la parada seleccionada en zonas claras y el relleno de los botones al pasar el cursor. Es una versión más oscura del #9A69EF del equipo, para que el texto blanco encima cumpla AA.
+- **Violeta tinta** `#5e3bc4`: etiquetas pequeñas sobre fondo claro.
+- **Profundo** `#141a5c`: referencias y cierre.
+
+Texto secundario sobre fondos oscuros: `#dcd8ff` / `#c9c4f5`, nunca gris.
+
+## Typography
+
+Una sola familia: Lexend, la misma de la app, alojada en el sitio. El logotipo SYNK lleva el arco de la marca encima. Los títulos de capítulo van en 700 con tracking negativo; las etiquetas pequeñas (Necesidad, Oportunidad…) en mayúsculas espaciadas en violeta tinta. El texto de lectura mide como máximo unos 68 caracteres.
+
+## Layout
+
+- La rejilla de capítulo tiene dos columnas: el **riel** (`--rail`) con la línea guía y la placa fija, y el **cuerpo**, de hasta 1120px de ancho.
+- La línea guía va en `--line-x`, dentro del riel. En móvil (≤820px) el riel mide 60px y solo muestra el pictograma.
+- La portada ocupa 100svh en dos columnas (5fr / 7fr). En móvil (≤640px) el orden es: logotipo, frase, app, acción, texto, crédito.
+- Los recorridos por pasos y las galerías se vuelven carriles horizontales con snap en ≤760px.
+
+## Elevation & Depth
+
+Planos, sin vidrio ni resplandores. Hay sombra solo en el marco del dispositivo (`0 40px 80px -36px rgb(0 0 0 / .85)`) y al pasar el cursor sobre tarjetas y botones (sombra con desplazamiento y negro neutro). El dispositivo de la portada lleva una ligera perspectiva (`rotateY(-5deg)`).
+
+## Shapes
+
+Rectángulos redondeados de señal (de 14 a 24px), pastillas para botones y etiquetas, círculos para las paradas del recorrido. La placa de datos técnicos lleva cuatro tornillos en las esquinas.
+
+## Components
+
+- **Placa de capítulo**: pictograma de 54px más el nombre, fija en el riel. Activa: relleno violeta (lavanda en zonas oscuras) y la etiqueta «Estás aquí».
+- **Línea guía**: vía de 6px con relleno violeta que avanza con el scroll hasta la placa activa.
+- **Botones**: pastilla de 56px. Al pasar el cursor, un relleno se desliza de izquierda a derecha y la flecha se mueve hacia donde lleva (abajo, arriba o fuera).
+- **Recorrido por pasos** (`[data-tabs]`): paradas circulares sobre una vía que se llena hasta la parada actual, un panel por parada y botones anterior/siguiente. Responde a las flechas del teclado.
+- **Tablero de directorio**: panel índigo con filas nombre / rol / estado (actores, equipo).
+- **Mosaico de fotos**: rejilla 1.35/1/1 con dos fotos altas; pie de foto como placa índigo; un clic abre el visor con anterior/siguiente.
+- **Pestañas de módulos**: botones grandes con pictograma; el seleccionado va en blanco y la pantalla entra deslizándose.
+- **Pines de portada**: círculos lavanda numerados sobre la captura, enlazados con la leyenda; recorren solos los cuatro puntos hasta que el usuario interactúa.
+
+## Do's and Don'ts
+
+- Usar capturas reales de la app y fotos reales del prototipo; marcar los datos de demostración.
+- Mostrar el contenido largo por pasos o en acordeones antes que en muros de texto.
+- Mantener separados «Documental», «Decisión del equipo» y «Supuesto».
+- No usar glassmorphism, degradados decorativos ni sombras de color que brillen.
+- No poner etiquetas encima de los títulos: el nombre del capítulo vive en la placa del riel.
+- No presentar como reales la videollamada, la llamada a enfermería ni los signos vitales.

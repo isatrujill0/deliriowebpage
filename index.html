@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SYNK · Diseñando nuevas formas de acompañar</title>
+<meta name="description" content="SYNK: un sistema físico-digital que explora la conexión, la orientación cotidiana y el bienestar durante la hospitalización. Proyecto de Diseño Industrial, 2026.">
+<meta name="theme-color" content="#202A85">
+<meta property="og:title" content="SYNK · Diseñando nuevas formas de acompañar">
+<meta property="og:description" content="Un sistema físico-digital para la orientación, la conexión familiar y el bienestar durante la hospitalización.">
+<meta property="og:image" content="assets/img/app-inicio.webp">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="5" r="3"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+    <symbol id="i-tablet" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M18 12h.01"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#contexto">Saltar al contenido</a>
+
+<header class="directory" id="directorio">
+  <div class="directory-in">
+    <a class="wordmark" href="#top" aria-label="SYNK, volver al inicio">
+      <svg viewBox="0 0 60 14" aria-hidden="true"><path d="M4 12 Q30 -6 56 12"/></svg>
+      <span aria-hidden="true">SYNK</span>
+    </a>
+    <button class="here-btn" type="button" aria-expanded="false" aria-controls="dir-list">
+      <span class="here-k">Estás en</span> <span class="here-v" data-here>Inicio</span>
+      <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>
+    </button>
+    <nav aria-label="Capítulos">
+      <ol class="dir-list" id="dir-list">
+        <li><a href="#contexto"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg>Contexto</a></li>
+        <li><a href="#proceso"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg>Proceso</a></li>
+        <li><a href="#prototipo"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg>Prototipo</a></li>
+        <li><a href="#app"><svg class="ic" aria-hidden="true"><use href="#i-tablet"/></svg>Aplicación</a></li>
+        <li><a href="#ia"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>IA</a></li>
+        <li><a href="#pruebas"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Pruebas</a></li>
+        <li><a href="#equipo"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Equipo</a></li>
+        <li><a href="#fuentes"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Fuentes</a></li>
+      </ol>
+    </nav>
+    <a class="btn btn-sm btn-solid dir-app" href="https://isatrujill0.github.io/Delirio/" target="_blank" rel="noopener">Abrir la app<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title" class="hero-logo">
+      <svg class="hero-arc" viewBox="0 0 60 14" aria-hidden="true"><path d="M4 12 Q30 -6 56 12"/></svg>
+      <span>SYNK</span>
+    </h1>
+    <p class="hero-line">Diseñando nuevas formas de acompañar.</p>
+    <p class="hero-lead">Un sistema físico-digital para que una persona hospitalizada sepa dónde está, qué día es y quién la acompaña.</p>
+    <div class="actions">
+      <a class="btn btn-lav" href="#contexto"><span>Recorrer el proyecto</span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
+      <a class="btn btn-ghost" href="https://isatrujill0.github.io/Delirio/" target="_blank" rel="noopener"><span>Abrir la app</span><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+    </div>
+    <p class="hero-meta">Proyecto de Diseño Industrial · 2026 · «En sintonía con tu bienestar.»</p>
+  </div>
+
+  <figure class="hero-screen">
+    <div class="device device-hero">
+      <img src="assets/img/app-inicio.webp" width="1600" height="1112" fetchpriority="high" alt="Pantalla de Inicio de la app SYNK: saludo «Buenos días, Leslie», fecha, reloj 10:24 a. m., foto de la familia, mensajes nuevos, ubicación en la UCI de la Clínica de Occidente, clima y la fila de controles con la campana.">
+      <button class="pin" type="button" style="--x:44%;--y:40%" data-pin="1" aria-describedby="lg1"><span>1</span></button>
+      <button class="pin" type="button" style="--x:56%;--y:24%" data-pin="2" aria-describedby="lg2"><span>2</span></button>
+      <button class="pin" type="button" style="--x:17%;--y:79%" data-pin="3" aria-describedby="lg3"><span>3</span></button>
+      <button class="pin" type="button" style="--x:87%;--y:86%" data-pin="4" aria-describedby="lg4"><span>4</span></button>
+    </div>
+    <figcaption>
+      <ol class="legend">
+        <li id="lg1" data-pin="1"><b>1</b>Día y hora, siempre a la vista</li>
+        <li id="lg2" data-pin="2"><b>2</b>La familia ocupa el centro</li>
+        <li id="lg3" data-pin="3"><b>3</b>Dónde estás y qué pasa</li>
+        <li id="lg4" data-pin="4"><b>4</b>Pedir ayuda con un toque</li>
+      </ol>
+      <span class="caption-note">Captura real de la app en el iPad · datos de demostración</span>
+    </figcaption>
+  </figure>
+</section>
+
+<div class="route">
+  <div class="guide" aria-hidden="true"><span class="guide-fill"></span><span class="guide-start"></span><span class="guide-end"></span></div>
+
+  <!-- ============ CONTEXTO ============ -->
+  <section class="chapter z-light" id="contexto" data-name="Contexto" aria-labelledby="h-contexto">
+    <div class="rail"><div class="plate"><span class="plate-ic"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></span><span class="plate-name">Contexto</span><span class="plate-here">Estás aquí</span></div></div>
+    <div class="body">
+      <h2 id="h-contexto">Cuando el entorno deja de ser familiar</h2>
+      <p class="lead">SYNK parte de una exploración sobre cómo viven las personas una hospitalización, sobre todo en cuidado intensivo: cambios en la relación con el entorno, límites de comunicación, aislamiento y dificultad para mantener contacto con sus familias.</p>
+
+      <div class="notice">
+        <svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>
+        <p><strong>SYNK no es un dispositivo médico.</strong> No diagnostica, no prescribe, no reemplaza al personal de salud y no afirma prevenir ni curar el delirium. Es una propuesta de apoyo a la orientación, la conexión y la experiencia de hospitalización.</p>
+      </div>
+
+      <h3>Qué dice la investigación y qué decidimos</h3>
+      <p class="fine">Tres tipos de información, siempre separados. Los resultados clínicos de estas intervenciones no están demostrados para SYNK.</p>
+      <ul class="evidence">
+        <li class="ev ev-doc">
+          <div class="ev-top"><span class="tag tag-doc">Documental</span><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg></div>
+          <p class="ev-src">Las guías de cuidado intensivo (SCCM PADIS 2018; NICE CG103) incluyen la reorientación dentro de un cuidado integral.</p>
+          <p class="ev-dec"><span class="k">Decisión del equipo</span>Inicio muestra fecha, reloj en vivo y ubicación.</p>
+        </li>
+        <li class="ev ev-doc">
+          <div class="ev-top"><span class="tag tag-doc">Documental</span><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></div>
+          <p class="ev-src">La guía SCCM de cuidado centrado en la familia (2024) y dos revisiones sistemáticas (2024, 2025) estudian la participación familiar frente al delirium en UCI.</p>
+          <p class="ev-dec"><span class="k">Decisión del equipo</span>Mi gente reúne perfiles, fotografías, mensajes y notas de voz.</p>
+        </li>
+        <li class="ev ev-doc">
+          <div class="ev-top"><span class="tag tag-doc">Documental</span><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg></div>
+          <p class="ev-src">Las guías reconocen la estimulación cognitiva y las actividades como parte del cuidado.</p>
+          <p class="ev-dec"><span class="k">Decisión del equipo</span>Mi mundo ofrece música, recuerdos, juegos y relajación.</p>
+        </li>
+        <li class="ev ev-sup">
+          <div class="ev-top"><span class="tag tag-sup">Supuesto</span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
+          <p class="ev-src">Referentes cotidianos y visuales familiares pueden hacer la experiencia más cercana. Requiere validación.</p>
+          <p class="ev-dec"><span class="k">Pendiente</span>Pruebas con usuarios y personal de salud.</p>
+        </li>
+      </ul>
+
+      <h3>Problema de diseño</h3>
+      <p class="question">¿Cómo podríamos diseñar un sistema físico-digital que facilite la orientación cotidiana, la conexión familiar y el bienestar de las personas hospitalizadas, mediante una experiencia accesible, intuitiva y cercana?</p>
+
+      <h3>Mapa de actores</h3>
+      <dl class="board">
+        <div class="board-row is-main"><dt>Paciente</dt><dd>Usuario principal</dd><dd class="st">Considerado</dd></div>
+        <div class="board-row"><dt>Familiares</dt><dd>Aportan fotos, mensajes y audios</dd><dd class="st">Considerados</dd></div>
+        <div class="board-row"><dt>Enfermería</dt><dd>Orienta el uso</dd><dd class="st">Considerada</dd></div>
+        <div class="board-row"><dt>Equipo médico</dt><dd>Atención clínica</dd><dd class="st">Considerado</dd></div>
+        <div class="board-row"><dt>Institución</dt><dd>Protocolos, higiene y seguridad</dd><dd class="st">Considerada</dd></div>
+        <div class="board-row is-us"><dt>Equipo de diseño</dt><dd>Desarrolla el sistema</dd><dd class="st">Participa en las pruebas</dd></div>
+      </dl>
+
+      <h3>Recorrido de experiencia</h3>
+      <div class="stepper" data-tabs>
+        <div class="track" role="tablist" aria-label="Etapas del recorrido">
+          <button role="tab" id="jt1" aria-controls="jp1" aria-selected="true"><span class="stop"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg></span><span class="stop-label">Ingreso y adaptación</span></button>
+          <button role="tab" id="jt2" aria-controls="jp2" aria-selected="false" tabindex="-1"><span class="stop"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="stop-label">Ubicación y momento del día</span></button>
+          <button role="tab" id="jt3" aria-controls="jp3" aria-selected="false" tabindex="-1"><span class="stop"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><span class="stop-label">Conexión con familiares</span></button>
+          <button role="tab" id="jt4" aria-controls="jp4" aria-selected="false" tabindex="-1"><span class="stop"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg></span><span class="stop-label">Entretenimiento y relajación</span></button>
+          <button role="tab" id="jt5" aria-controls="jp5" aria-selected="false" tabindex="-1"><span class="stop"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="stop-label">Información de cuidado</span></button>
+          <button role="tab" id="jt6" aria-controls="jp6" aria-selected="false" tabindex="-1"><span class="stop"><svg class="ic" aria-hidden="true"><use href="#i-tablet"/></svg></span><span class="stop-label">Interacción cotidiana</span></button>
+        </div>
+        <div class="step" role="tabpanel" id="jp1" aria-labelledby="jt1">
+          <h4><span class="step-n">1/6</span>Ingreso y adaptación</h4>
+          <dl class="step-grid"><div><dt>Necesidad</dt><dd>Entender dónde está y qué está pasando.</dd></div><div><dt>Posible dificultad</dt><dd>Entorno desconocido y estímulos nuevos.</dd></div><div><dt>Oportunidad</dt><dd>Una entrada sencilla y calmada.</dd></div></dl>
+          <p class="touch"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg>Punto de contacto: <b>Inicio</b></p>
+        </div>
+        <div class="step" role="tabpanel" id="jp2" aria-labelledby="jt2">
+          <h4><span class="step-n">2/6</span>Ubicación y momento del día</h4>
+          <dl class="step-grid"><div><dt>Necesidad</dt><dd>Saber la hora, la fecha y el lugar.</dd></div><div><dt>Posible dificultad</dt><dd>Perder la noción del tiempo.</dd></div><div><dt>Oportunidad</dt><dd>Reloj, fecha y ubicación siempre visibles.</dd></div></dl>
+          <p class="touch"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Punto de contacto: <b>Inicio</b></p>
+        </div>
+        <div class="step" role="tabpanel" id="jp3" aria-labelledby="jt3">
+          <h4><span class="step-n">3/6</span>Conexión con familiares</h4>
+          <dl class="step-grid"><div><dt>Necesidad</dt><dd>Sentir cerca a las personas importantes.</dd></div><div><dt>Posible dificultad</dt><dd>Visitas y comunicación limitadas.</dd></div><div><dt>Oportunidad</dt><dd>Fotos, mensajes y notas de voz.</dd></div></dl>
+          <p class="touch"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Punto de contacto: <b>Mi gente</b></p>
+        </div>
+        <div class="step" role="tabpanel" id="jp4" aria-labelledby="jt4">
+          <h4><span class="step-n">4/6</span>Entretenimiento y relajación</h4>
+          <dl class="step-grid"><div><dt>Necesidad</dt><dd>Distraerse y calmarse.</dd></div><div><dt>Posible dificultad</dt><dd>Aburrimiento o dificultad de atención.</dd></div><div><dt>Oportunidad</dt><dd>Música, recuerdos, juegos y respiración guiada.</dd></div></dl>
+          <p class="touch"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg>Punto de contacto: <b>Mi mundo</b></p>
+        </div>
+        <div class="step" role="tabpanel" id="jp5" aria-labelledby="jt5">
+          <h4><span class="step-n">5/6</span>Información de cuidado</h4>
+          <dl class="step-grid"><div><dt>Necesidad</dt><dd>Comprender los próximos pasos.</dd></div><div><dt>Posible dificultad</dt><dd>Información dispersa o técnica.</dd></div><div><dt>Oportunidad</dt><dd>Notas y recomendaciones en lenguaje claro.</dd></div></dl>
+          <p class="touch"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>Punto de contacto: <b>Mi cuidado</b></p>
+        </div>
+        <div class="step" role="tabpanel" id="jp6" aria-labelledby="jt6">
+          <h4><span class="step-n">6/6</span>Interacción cotidiana</h4>
+          <dl class="step-grid"><div><dt>Necesidad</dt><dd>Usarlo sin esfuerzo.</dd></div><div><dt>Posible dificultad</dt><dd>Cansancio o poca movilidad.</dd></div><div><dt>Oportunidad</dt><dd>Botones grandes y pocas acciones por pantalla.</dd></div></dl>
+          <p class="touch"><svg class="ic" aria-hidden="true"><use href="#i-tablet"/></svg>Punto de contacto: <b>Todo el sistema</b></p>
+        </div>
+        <div class="step-nav"><button class="btn-round" type="button" data-prev aria-label="Etapa anterior"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button><button class="btn-round" type="button" data-next aria-label="Etapa siguiente"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESO ============ -->
+  <section class="chapter z-indigo" id="proceso" data-name="Proceso" aria-labelledby="h-proceso">
+    <div class="rail"><div class="plate"><span class="plate-ic"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg></span><span class="plate-name">Proceso</span><span class="plate-here">Estás aquí</span></div></div>
+    <div class="body">
+      <h2 id="h-proceso">De NEXO a SYNK</h2>
+      <p class="lead">NEXO imaginó un dispositivo autónomo con controles físicos. SYNK concentró la experiencia en una interfaz digital. Lo que entregamos es un prototipo de alta fidelidad para probar y mostrar la propuesta; el producto final es un dispositivo con la pantalla integrada.</p>
+
+      <div class="timeline" data-tabs>
+        <div class="track track-time" role="tablist" aria-label="Etapas del proceso">
+          <button role="tab" id="pt1" aria-controls="pp1" aria-selected="true" class="phase-start"><span class="phase-l">Exploración inicial</span><span class="stop"><span class="stop-num">1</span></span><span class="stop-label">Oportunidad</span></button>
+          <button role="tab" id="pt2" aria-controls="pp2" aria-selected="false" tabindex="-1"><span class="stop"><span class="stop-num">2</span></span><span class="stop-label">NEXO</span></button>
+          <button role="tab" id="pt3" aria-controls="pp3" aria-selected="false" tabindex="-1"><span class="stop"><span class="stop-num">3</span></span><span class="stop-label">Replanteamiento</span></button>
+          <button role="tab" id="pt4" aria-controls="pp4" aria-selected="false" tabindex="-1" class="phase-start"><span class="phase-l">Desarrollo</span><span class="stop"><span class="stop-num">4</span></span><span class="stop-label">Evolución a SYNK</span></button>
+          <button role="tab" id="pt5" aria-controls="pp5" aria-selected="false" tabindex="-1"><span class="stop"><span class="stop-num">5</span></span><span class="stop-label">Identidad visual</span></button>
+          <button role="tab" id="pt6" aria-controls="pp6" aria-selected="false" tabindex="-1"><span class="stop"><span class="stop-num">6</span></span><span class="stop-label">Aplicación</span></button>
+          <button role="tab" id="pt7" aria-controls="pp7" aria-selected="false" tabindex="-1" class="phase-start"><span class="phase-l">Prototipado</span><span class="stop"><span class="stop-num">7</span></span><span class="stop-label">Modelado 3D</span></button>
+          <button role="tab" id="pt8" aria-controls="pp8" aria-selected="false" tabindex="-1"><span class="stop"><span class="stop-num">8</span></span><span class="stop-label">Prototipo y pruebas</span></button>
+        </div>
+        <div class="step" role="tabpanel" id="pp1" aria-labelledby="pt1">
+          <div class="step-copy"><span class="tag tag-phase">Exploración inicial</span><h3 class="step-title">Oportunidad</h3><p>Se identificó la oportunidad: experiencias de hospitalización marcadas por desconexión del entorno y de la familia.</p></div>
+          
+        </div>
+        <div class="step step-has-media" role="tabpanel" id="pp2" aria-labelledby="pt2">
+          <div class="step-copy"><span class="tag tag-phase">Exploración inicial</span><h3 class="step-title">NEXO</h3><p>Primera propuesta: dispositivo independiente con pantalla integrada, controles físicos, volumen, reproducción y pausa, notificaciones y altavoz.</p></div>
+          <figure class="step-media"><img src="assets/img/nexo.webp" width="1000" height="666" loading="lazy" alt="Imagen conceptual de NEXO sobre una mesa de noche de hospital: un dispositivo blanco con pantalla que muestra la fecha, la hora, la ubicación en la UCI y una foto de familia, con botones físicos de reproducir, pausar y una campana."><figcaption>Exploración inicial de NEXO: pantalla integrada, controles físicos y altavoz.</figcaption></figure>
+        </div>
+        <div class="step" role="tabpanel" id="pp3" aria-labelledby="pt3">
+          <div class="step-copy"><span class="tag tag-phase">Exploración inicial</span><h3 class="step-title">Replanteamiento</h3><p>Se revisó el concepto y se replanteó la solución.</p></div>
+          
+        </div>
+        <div class="step" role="tabpanel" id="pp4" aria-labelledby="pt4">
+          <div class="step-copy"><span class="tag tag-phase">Desarrollo</span><h3 class="step-title">Evolución a SYNK</h3><p>La experiencia pasó a concentrarse en una interfaz digital en pantalla. El producto propuesto integra la pantalla en el dispositivo; para el prototipo de alta fidelidad se usa un iPad Air de 11″ en horizontal dentro de una estructura impresa en 3D.</p></div>
+          
+        </div>
+        <div class="step step-has-media" role="tabpanel" id="pp5" aria-labelledby="pt5">
+          <div class="step-copy"><span class="tag tag-phase">Desarrollo</span><h3 class="step-title">Identidad visual</h3><p>Se definió la identidad azul-violeta, con gradientes y superficies translúcidas.</p></div>
+          <ul class="chips" aria-label="Paleta de SYNK"><li style="--c:#202A85"><span>#202A85</span></li><li style="--c:#303FA8"><span>#303FA8</span></li><li style="--c:#6475ED"><span>#6475ED</span></li><li style="--c:#A99AFB" class="on-light"><span>#A99AFB</span></li><li style="--c:#9A69EF"><span>#9A69EF</span></li><li style="--c:#F7F8FF" class="on-light"><span>#F7F8FF</span></li><li style="--c:#BFC7EA" class="on-light"><span>#BFC7EA</span></li></ul>
+        </div>
+        <div class="step step-has-media" role="tabpanel" id="pp6" aria-labelledby="pt6">
+          <div class="step-copy"><span class="tag tag-phase">Desarrollo</span><h3 class="step-title">Aplicación</h3><p>Se diseñó la aplicación en cuatro módulos.</p></div>
+          <figure class="step-media"><img src="assets/img/app-mundo.webp" width="1600" height="1112" loading="lazy" alt="Pantalla Mi mundo de la aplicación SYNK."><figcaption>Uno de los cuatro módulos: Mi mundo.</figcaption></figure>
+        </div>
+        <div class="step step-has-media" role="tabpanel" id="pp7" aria-labelledby="pt7">
+          <div class="step-copy"><span class="tag tag-phase">Prototipado</span><h3 class="step-title">Modelado 3D</h3><p>Se modeló la estructura del prototipo: base, tapa y alojamiento del iPad. Es parte del proceso, no el diseño final propuesto.</p></div>
+          <figure class="step-media step-media-tall"><img src="assets/img/laminador.webp" width="700" height="1244" loading="lazy" alt="Piezas del prototipo organizadas en el laminador de impresión 3D."><figcaption>Piezas del modelo en el laminador.</figcaption></figure>
+        </div>
+        <div class="step step-has-media" role="tabpanel" id="pp8" aria-labelledby="pt8">
+          <div class="step-copy"><span class="tag tag-phase">Prototipado</span><h3 class="step-title">Prototipo y pruebas</h3><p>Impresión en PLA del prototipo y pruebas exploratorias de la aplicación.</p></div>
+          <figure class="step-media step-media-tall"><img src="assets/img/tapa-frontal.webp" width="700" height="933" loading="lazy" alt="Tapa frontal impresa en PLA con el nombre SYNK y los controles en relieve."><figcaption>La tapa frontal impresa en PLA.</figcaption></figure>
+        </div>
+        <div class="step-nav"><button class="btn-round" type="button" data-prev aria-label="Etapa anterior"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button><button class="btn-round" type="button" data-next aria-label="Etapa siguiente"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>
+      </div>
+
+      <h3>Tres direcciones exploradas</h3>
+      <p class="fine">Reconstrucciones conceptuales, no prototipos construidos. La lectura es cualitativa y no una matriz formal de evaluación. Se desarrolló la alternativa 2.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Comparación de las tres direcciones">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr">Criterio</span></th>
+              <th scope="col"><span class="alt-n">1</span>NEXO<small>Dispositivo autónomo con pantalla, controles físicos y altavoz.</small></th>
+              <th scope="col" class="is-chosen"><span class="alt-n">2</span>SYNK <em>elegida</em><small>Pantalla integrada y una interfaz digital que reúne las funciones. En el prototipo se simula con un iPad en una estructura impresa.</small></th>
+              <th scope="col"><span class="alt-n">3</span>SYNK modular<small>Dispositivo modular y adaptable con experiencia digital centralizada.</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Claridad de uso</th><td data-v="2">Media</td><td data-v="3" class="is-chosen">Alta</td><td data-v="2">Media</td></tr>
+            <tr><th scope="row">Flexibilidad</th><td data-v="1">Baja</td><td data-v="2" class="is-chosen">Media</td><td data-v="3">Alta</td></tr>
+            <tr><th scope="row">Posibilidad de actualización</th><td data-v="1">Baja</td><td data-v="3" class="is-chosen">Alta</td><td data-v="3">Alta</td></tr>
+            <tr><th scope="row">Complejidad de fabricación</th><td data-v="3">Alta</td><td data-v="2" class="is-chosen">Media</td><td data-v="3">Alta</td></tr>
+            <tr><th scope="row">Integración físico-digital</th><td data-v="2">Media</td><td data-v="3" class="is-chosen">Alta</td><td data-v="3">Alta</td></tr>
+            <tr><th scope="row">Accesibilidad</th><td data-v="2">Media</td><td data-v="3" class="is-chosen">Alta</td><td data-v="2">Media</td></tr>
+            <tr><th scope="row">Viabilidad de prototipado</th><td data-v="1">Baja</td><td data-v="3" class="is-chosen">Alta</td><td data-v="2">Media</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Concepto seleccionado: SYNK</h3>
+      <dl class="spec">
+        <div><dt>Propósito</dt><dd>Acompañamiento, orientación cotidiana, conexión familiar y bienestar durante la hospitalización.</dd></div>
+        <div><dt>Usuario principal</dt><dd>Persona hospitalizada.</dd></div>
+        <div><dt>Secundarios</dt><dd>Familiares y personal de salud.</dd></div>
+        <div><dt>Momento de uso</dt><dd>Cuando el paciente pueda interactuar con el dispositivo.</dd></div>
+        <div><dt>Producto propuesto</dt><dd>Un dispositivo con la pantalla integrada, no un iPad dentro de un soporte.</dd></div>
+      </dl>
+
+      <h3>Identidad visual</h3>
+      <p>Tranquilidad, confianza, cercanía y sofisticación tecnológica, con glassmorphism, soft UI, gradientes y ondas que representan la sincronía. La paleta está en la etapa 5 del proceso.</p>
+    </div>
+  </section>
+
+  <!-- ============ PROTOTIPO ============ -->
+  <section class="chapter z-light" id="prototipo" data-name="Prototipo" aria-labelledby="h-prototipo">
+    <div class="rail"><div class="plate"><span class="plate-ic"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span><span class="plate-name">Prototipo</span><span class="plate-here">Estás aquí</span></div></div>
+    <div class="body">
+      <h2 id="h-prototipo">Cómo hicimos el prototipo</h2>
+      <p class="lead">Para probar y mostrar la propuesta construimos un prototipo de alta fidelidad: un iPad Air de 11 pulgadas en horizontal, alojado en una base impresa en 3D y cerrado con una tapa. Ese soporte es una solución del prototipo; en el producto final la pantalla va integrada.</p>
+
+      <div class="explode">
+        <svg class="explode-fig" viewBox="0 0 440 520" role="img" aria-labelledby="explode-t">
+          <title id="explode-t">Vista explotada del prototipo: tapa frontal con los controles, iPad con la aplicación, base impresa en 3D y la persona que lo usa.</title>
+          <defs><clipPath id="scr"><rect x="86" y="190" width="268" height="148" rx="6"/></clipPath></defs>
+          <g class="part" data-part="tapa">
+            <path d="M68 20h304a22 22 0 0 1 22 22v104a22 22 0 0 1-22 22H68a22 22 0 0 1-22-22V42a22 22 0 0 1 22-22Zm16 14a6 6 0 0 0-6 6v78a6 6 0 0 0 6 6h272a6 6 0 0 0 6-6V40a6 6 0 0 0-6-6Z" fill-rule="evenodd" class="f-shell"/>
+            <text x="82" y="152" class="t-logo">SYNK</text>
+            <circle cx="196" cy="147" r="9" class="f-key"/><rect x="214" y="138" width="34" height="18" rx="9" class="f-key"/><circle cx="266" cy="147" r="9" class="f-key"/><rect x="342" y="136" width="22" height="22" rx="6" class="f-key"/>
+            <text x="412" y="100" class="t-num">1</text>
+          </g>
+          <path d="M220 168v10" class="dash"/>
+          <g class="part" data-part="ipad">
+            <rect x="72" y="178" width="296" height="172" rx="18" class="f-ipad"/>
+            <text x="412" y="250" class="t-num">2</text>
+          </g>
+          <g class="part" data-part="app">
+            <image href="assets/img/app-inicio.webp" x="86" y="190" width="268" height="186" preserveAspectRatio="xMidYMin slice" clip-path="url(#scr)"/>
+            <text x="412" y="290" class="t-num">3</text>
+          </g>
+          <path d="M220 352v30" class="dash"/>
+          <g class="part" data-part="base">
+            <path d="M58 384h324a20 20 0 0 1 20 20v30a20 20 0 0 1-20 20H58a20 20 0 0 1-20-20v-30a20 20 0 0 1 20-20Z" class="f-base"/>
+            <path d="M84 400h272" class="f-slot"/>
+            <text x="412" y="424" class="t-num">4</text>
+          </g>
+          <g class="part" data-part="user">
+            <circle cx="220" cy="480" r="11" class="f-user"/><path d="M194 518c3-20 49-20 52 0" class="f-user"/>
+            <text x="412" y="500" class="t-num">5</text>
+          </g>
+        </svg>
+        <ol class="parts">
+          <li data-part="tapa" tabindex="0"><h3 class="part-title">Tapa</h3><p>Pieza de cierre con el nombre SYNK y los controles en relieve. Completa el conjunto físico.</p></li>
+          <li data-part="ipad" tabindex="0"><h3 class="part-title">iPad</h3><p>En el prototipo, un iPad Air de 11 pulgadas en horizontal hace de pantalla y núcleo digital, y puede retirarse de la estructura. En el producto final la pantalla va integrada.</p></li>
+          <li data-part="app" tabindex="0"><h3 class="part-title">Aplicación</h3><p>Interfaz web con cuatro módulos que se ejecuta en el iPad.</p></li>
+          <li data-part="base" tabindex="0"><h3 class="part-title">Base</h3><p>Pieza impresa en 3D (PLA en el prototipo actual) que aloja el iPad y le da apoyo.</p></li>
+          <li data-part="user" tabindex="0"><h3 class="part-title">Usuario</h3><p>La persona hospitalizada, usuario principal. Familiares y personal de salud son secundarios.</p></li>
+        </ol>
+      </div>
+
+      <div class="sheet-wrap">
+        <div class="dataplate">
+          <h3>Ficha técnica del prototipo</h3>
+          <dl>
+            <div><dt>Dimensiones generales</dt><dd class="num">164,09 × 283,86 × 222,24 mm</dd></div>
+            <div><dt>Material actual</dt><dd>PLA</dd></div>
+            <div><dt>Material propuesto (versión futura)</dt><dd>Goma o caucho</dd></div>
+            <div><dt>Rol en el proyecto</dt><dd>Prototipo de alta fidelidad (proceso)</dd></div>
+          </dl>
+          <p class="fine">No se registran pesos, espesores, tolerancias ni sistema de fijación. La goma o el caucho no son el material del prototipo ni una especificación definitiva.</p>
+        </div>
+        <div class="steps-wrap">
+          <h3>Proceso de fabricación</h3>
+          <ol class="steps">
+            <li>Definición de la configuración</li>
+            <li>Modelado 3D</li>
+            <li>Preparación para impresión</li>
+            <li>Impresión en PLA</li>
+            <li>Ensamble</li>
+            <li>Integración del iPad</li>
+            <li>Evaluación física del conjunto</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <figure class="g-a">
+          <button class="zoom" type="button" data-zoom="assets/img/tapa-frontal.webp" data-cap="Tapa frontal con el nombre SYNK y los controles en relieve." aria-label="Ampliar foto: Tapa frontal con el nombre SYNK y los controles en relieve."><img src="assets/img/tapa-frontal.webp" width="700" height="933" loading="lazy" alt="Tapa frontal impresa en PLA blanco, sostenida sobre las piernas: marco de la pantalla con el nombre SYNK y los controles en relieve de bajar volumen, reproducir o pausar, subir volumen y campana."><span class="zoom-ic"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+          <figcaption>Tapa frontal con el nombre SYNK y los controles en relieve.</figcaption>
+        </figure>
+        <figure class="g-b">
+          <button class="zoom" type="button" data-zoom="assets/img/laminador.webp" data-cap="Preparación de las piezas en el laminador: esquinas, tapa frontal y cuerpo." aria-label="Ampliar foto: Preparación de las piezas en el laminador: esquinas, tapa frontal y cuerpo."><img src="assets/img/laminador.webp" width="700" height="1244" loading="lazy" alt="Pantalla del laminador de impresión 3D con las piezas del prototipo organizadas: esquinas, tapa frontal y cuerpo."><span class="zoom-ic"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+          <figcaption>Preparación de las piezas en el laminador: esquinas, tapa frontal y cuerpo.</figcaption>
+        </figure>
+        <figure class="g-c">
+          <button class="zoom" type="button" data-zoom="assets/img/impresa-soportes.webp" data-cap="Pieza recién impresa, con sus soportes de impresión." aria-label="Ampliar foto: Pieza recién impresa, con sus soportes de impresión."><img src="assets/img/impresa-soportes.webp" width="700" height="933" loading="lazy" alt="Pieza blanca recién impresa en 3D, todavía con sus soportes de impresión en forma de árbol."><span class="zoom-ic"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+          <figcaption>Pieza recién impresa, con sus soportes de impresión.</figcaption>
+        </figure>
+        <figure class="g-d">
+          <button class="zoom" type="button" data-zoom="assets/img/interior.webp" data-cap="Vista interior de una pieza impresa." aria-label="Ampliar foto: Vista interior de una pieza impresa."><img src="assets/img/interior.webp" width="700" height="933" loading="lazy" alt="Vista interior de una pieza impresa en 3D, curva y hueca, sostenida en la mano."><span class="zoom-ic"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+          <figcaption>Vista interior de una pieza impresa.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ APLICACIÓN ============ -->
+  <section class="chapter z-blue" id="app" data-name="Aplicación" aria-labelledby="h-app">
+    <div class="rail"><div class="plate"><span class="plate-ic"><svg class="ic" aria-hidden="true"><use href="#i-tablet"/></svg></span><span class="plate-name">Aplicación</span><span class="plate-here">Estás aquí</span></div></div>
+    <div class="body">
+      <h2 id="h-app">Cuatro módulos, una pantalla</h2>
+      <p class="lead">La aplicación ya existe y se puede abrir en <a href="https://isatrujill0.github.io/Delirio/" target="_blank" rel="noopener">isatrujill0.github.io/Delirio</a>. Las pantallas de esta sección son capturas reales, con datos de demostración.</p>
+
+      <div class="modules" data-tabs>
+        <div class="module-tabs" role="tablist" aria-label="Módulos de la aplicación">
+          <button role="tab" id="t-inicio" aria-controls="p-inicio" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg>Inicio</button>
+          <button role="tab" id="t-gente" aria-controls="p-gente" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Mi gente</button>
+          <button role="tab" id="t-mundo" aria-controls="p-mundo" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg>Mi mundo</button>
+          <button role="tab" id="t-cuidado" aria-controls="p-cuidado" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>Mi cuidado</button>
+        </div>
+        <div class="module-panel" role="tabpanel" id="p-inicio" aria-labelledby="t-inicio">
+          <div class="device"><img src="assets/img/app-inicio.webp" width="1600" height="1112" loading="lazy" alt="Inicio: saludo, fecha, reloj en vivo, foto de la familia, aviso de mensajes nuevos, ubicación, tarjeta de bienestar y clima de ejemplo."></div>
+          <div class="module-text"><h3>Inicio</h3><p>Pantalla principal: saludo, fecha y reloj en vivo, fotografía familiar, ubicación, tarjetas informativas, accesos rápidos y controles de audio.</p></div>
+        </div>
+        <div class="module-panel" role="tabpanel" id="p-gente" aria-labelledby="t-gente">
+          <div class="device"><img src="assets/img/app-gente.webp" width="1600" height="1112" loading="lazy" alt="Mi gente: carrusel con las fotos de Bryan, Mamá y Papá; a la derecha, el perfil de Mamá con los botones Mensajes y Videollamada y su último mensaje."></div>
+          <div class="module-text"><h3>Mi gente</h3><p>Perfiles, álbum de recuerdos, mensajes locales, fotos y notas de voz. La videollamada es simulada y los contactos se pueden crear, editar y eliminar.</p></div>
+        </div>
+        <div class="module-panel" role="tabpanel" id="p-mundo" aria-labelledby="t-mundo">
+          <div class="device"><img src="assets/img/app-mundo.webp" width="1600" height="1112" loading="lazy" alt="Mi mundo: Mi playlist, música y sonidos de naturaleza, juegos cognitivos (El despertar del paisaje, Vuelo del colibrí, Eco de luces, Completa el refrán) y relajación (respiración guiada, meditación, sonidos relajantes)."></div>
+          <div class="module-text"><h3>Mi mundo</h3><p>Música, recuerdos, juegos cognitivos (El despertar del paisaje, Vuelo del colibrí, Eco de luces, Completa el refrán) y relajación.</p></div>
+        </div>
+        <div class="module-panel" role="tabpanel" id="p-cuidado" aria-labelledby="t-cuidado">
+          <div class="device"><img src="assets/img/app-cuidado.webp" width="1600" height="1112" loading="lazy" alt="Mi cuidado: nota del equipo de salud, «¿Cómo te sientes hoy?», monitor con signos vitales marcados como datos simulados, lo próximo (tratamiento y procedimiento de ejemplo) y la gráfica de ánimo de los últimos 7 días."></div>
+          <div class="module-text"><h3>Mi cuidado</h3><p>Nota del equipo de salud, estado de ánimo con gráfica, monitor con valores simulados, tratamientos, procedimientos y recomendaciones. Información demostrativa.</p></div>
+        </div>
+      </div>
+
+      <h3>Más pantallas</h3>
+      <div class="screens">
+        <figure>
+          <button class="zoom device device-sm" type="button" data-zoom="assets/img/app-chat.webp" data-cap="Chat con Mamá: una nota de voz y una foto de Mamá con Leslie con el texto «Mira esta foto de nosotras», marcadas como ejemplo." aria-label="Ampliar pantalla"><img src="assets/img/app-chat.webp" width="1600" height="1112" loading="lazy" alt="Chat con Mamá: una nota de voz y una foto de Mamá con Leslie con el texto «Mira esta foto de nosotras», marcadas como ejemplo."><span class="zoom-ic"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+          <figcaption><b>Mensajes</b> Chat por persona con texto, fotos y notas de voz.</figcaption>
+        </figure>
+        <figure>
+          <button class="zoom device device-sm" type="button" data-zoom="assets/img/app-recuerdos.webp" data-cap="Recuerdos: fotos de viajes de la familia en Machu Picchu, el Taj Mahal y el Cristo Redentor." aria-label="Ampliar pantalla"><img src="assets/img/app-recuerdos.webp" width="1600" height="1112" loading="lazy" alt="Recuerdos: fotos de viajes de la familia en Machu Picchu, el Taj Mahal y el Cristo Redentor."><span class="zoom-ic"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+          <figcaption><b>Recuerdos</b> Viajes y fotos de la familia, en pase automático.</figcaption>
+        </figure>
+        <figure>
+          <button class="zoom device device-sm" type="button" data-zoom="assets/img/app-campana.webp" data-cap="Llamar a la enfermera: un botón grande y motivos como «Tengo dolor» o «Necesito ir al baño», con el aviso de que en el prototipo el llamado es una demostración." aria-label="Ampliar pantalla"><img src="assets/img/app-campana.webp" width="1600" height="1112" loading="lazy" alt="Llamar a la enfermera: un botón grande y motivos como «Tengo dolor» o «Necesito ir al baño», con el aviso de que en el prototipo el llamado es una demostración."><span class="zoom-ic"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+          <figcaption><b>Campana</b> Llamar a la enfermera desde cualquier pantalla (simulado).</figcaption>
+        </figure>
+      </div>
+
+      <div class="notice notice-on-dark">
+        <svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>
+        <p>Los datos de paciente, familiares, mensajes, tratamientos y signos vitales son demostrativos y no sustituyen la valoración médica. La videollamada y la llamada a enfermería son simuladas. No hay conexión con monitores, historias clínicas ni sistemas hospitalarios. La IA generativa se usó para diseñar y desarrollar; no funciona dentro de la aplicación.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IA ============ -->
+  <section class="chapter z-tint" id="ia" data-name="IA" aria-labelledby="h-ia">
+    <div class="rail"><div class="plate"><span class="plate-ic"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg></span><span class="plate-name">IA</span><span class="plate-here">Estás aquí</span></div></div>
+    <div class="body">
+      <h2 id="h-ia">La IA como herramienta, las decisiones del equipo</h2>
+      <p class="lead">Se usaron ChatGPT y Claude como apoyo en exploración visual, estructura de funcionalidades, documentación y desarrollo. El equipo definió y eligió la dirección final.</p>
+
+      <div class="prompts">
+        <details>
+          <summary><span class="p-n">Prompt 1</span><span class="p-t">Identidad visual y lenguaje gráfico</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <blockquote>«En base a esta imagen, diseña una identidad visual digital para SYNK, una plataforma tecnológica de acompañamiento y bienestar para pacientes hospitalizados. La dirección estética debe transmitir tranquilidad, confianza, innovación, cercanía y sofisticación tecnológica, evitando una apariencia excesivamente clínica o infantil. Paleta dominada por azules profundos, azules luminosos y tonos lavanda y violeta como acentos, con gradientes suaves, transparencias y efectos de profundidad. Combinar Glassmorphism, Soft UI y diseño digital inmersivo, con tarjetas redondeadas y sombras suaves. Tipografía moderna, limpia y muy legible. Iconos sencillos y consistentes. Evitar exceso de información y contrastes agresivos».</blockquote>
+          <dl><div><dt>Etapa</dt><dd>Identidad visual</dd></div><div><dt>Tipo de apoyo</dt><dd>Exploración visual a partir de una imagen</dd></div><div><dt>Decisión humana</dt><dd>Nombre, paleta e identidad</dd></div></dl>
+        </details>
+        <details>
+          <summary><span class="p-n">Prompt 2</span><span class="p-t">Pantalla de apertura</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <blockquote>«Diseñar la pantalla de bienvenida de SYNK. Composición minimalista, elegante y tecnológica, con el logotipo SYNK sobre un fondo inmersivo azul y violeta. Recurso gráfico abstracto de ondas, líneas fluidas o partículas que represente la sincronía, sin parecer una representación médica del cerebro. Debajo, el eslogan “En sintonía con tu bienestar”. Espacio negativo, iluminación suave y sin botones ni textos adicionales».</blockquote>
+          <dl><div><dt>Etapa</dt><dd>Diseño de la aplicación</dd></div><div><dt>Tipo de apoyo</dt><dd>Generación visual</dd></div><div><dt>Decisión humana</dt><dd>Eslogan y dirección de la bienvenida</dd></div></dl>
+        </details>
+        <details>
+          <summary><span class="p-n">Prompt 3</span><span class="p-t">Exploración de funcionalidades</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <blockquote>«Actúa como diseñador de experiencias digitales para pacientes hospitalizados. Propón una arquitectura de información que integre orientación cotidiana, conexión familiar, entretenimiento, relajación e información de cuidado, en módulos claros y sin sobrecargar al usuario».</blockquote>
+          <dl><div><dt>Etapa</dt><dd>Estructura de la aplicación</dd></div><div><dt>Tipo de apoyo</dt><dd>Organización de información</dd></div><div><dt>Decisión humana</dt><dd>Estructura de cuatro módulos</dd></div></dl>
+        </details>
+        <details>
+          <summary><span class="p-n">Prompt 8</span><span class="p-t">Arquitectura físico-digital</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <blockquote>«Actúa como diseñador industrial. Ayuda a estructurar un soporte físico para una tablet de 11 pulgadas en horizontal, considerando la relación entre pantalla, base y tapa, la posibilidad de retirar el dispositivo, la estabilidad y la impresión 3D. No inventes dimensiones sin datos técnicos».</blockquote>
+          <dl><div><dt>Etapa</dt><dd>Sistema físico</dd></div><div><dt>Tipo de apoyo</dt><dd>Estructuración de criterios</dd></div><div><dt>Decisión humana</dt><dd>Configuración del soporte y materiales</dd></div></dl>
+        </details>
+        <details>
+          <summary><span class="p-n">Prompt 12</span><span class="p-t">Revisión de accesibilidad</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <blockquote>«Evalúa una interfaz digital destinada a personas hospitalizadas. Identifica mejoras en tamaño de botones, contraste, jerarquía, legibilidad, navegación y cantidad de elementos, sin asumir condiciones clínicas específicas de todos los usuarios».</blockquote>
+          <dl><div><dt>Etapa</dt><dd>Revisión de la interfaz</dd></div><div><dt>Tipo de apoyo</dt><dd>Revisión crítica</dd></div><div><dt>Decisión humana</dt><dd>Qué mejoras aplicar</dd></div></dl>
+        </details>
+        <details>
+          <summary><span class="p-n">Prompt 13</span><span class="p-t">Modelado de la carcasa en Blender</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <blockquote lang="en">
+            <p>«I need you to help me 3D model this device directly in the existing Blender file, using the attached reference photo as the main visual guide.</p>
+            <p><b>Project context.</b> I am designing a device for patients experiencing delirium in the ICU. Its purpose is to help patients stay connected with their families through video calls and other forms of communication. For my prototype, I will 3D print the white outer casing and use my actual iPad as the screen and internal device.</p>
+            <p><b>iPad dimensions.</b> The enclosure must be designed specifically to fit my iPad: width 24.76 cm, height 17.85 cm, thickness 0.61 cm. Please use these exact measurements as the starting point for the design. Make sure the internal compartment accommodates the iPad comfortably, allowing a small amount of clearance for easy insertion and removal, without making the device unnecessarily bulky.</p>
+            <p><b>Design and modeling requirements.</b> 1. Overall shape: recreate the device's general shape, proportions, and appearance as closely as possible to the reference photo. The white outer casing should look clean, smooth, modern, and suitable for a medical environment. 2. iPad compartment: create an internal cavity that securely holds the iPad in place. The screen must remain fully visible and accessible from the front. 3. Detachable front panel: this is a particularly important requirement. The front section of the white casing must be detachable so I can insert and remove my iPad whenever necessary. Design a practical attachment system, such as snap-fit connections, sliding joints, or another suitable mechanism. Avoid permanently joining the front panel to the main body».</p>
+          </blockquote>
+          <dl><div><dt>Etapa</dt><dd>Modelado 3D del prototipo</dd></div><div><dt>Tipo de apoyo</dt><dd>Modelado directo en un archivo de Blender a partir de una foto de referencia</dd></div><div><dt>Decisión humana</dt><dd>Medidas del iPad, panel frontal desmontable y forma general</dd></div></dl>
+        </details>
+        <details>
+          <summary><span class="p-n">Prompt 14</span><span class="p-t">Ajustes del modelo: cámara y parte trasera</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <blockquote lang="en">
+            <p>«I need you to make two modifications to the existing Blender model. This is the same device we have been working on, so please work directly on the current file and preserve the parts that are already correct.</p>
+            <p><b>1. Add a camera clearance hole to the text corner.</b> I already 3D printed the text corner, and it fits perfectly. However, we forgot to account for the iPad's camera, so the corner currently interferes with it and prevents the device from closing properly. Please modify the model by creating a hole or recessed opening exactly where the iPad camera is located. Make sure the opening is correctly aligned with the iPad's camera position and provides enough clearance for the camera module. The hole must NOT go all the way through to the opposite side of the corner: it should only remove material where necessary, preserving the outer surface and structural integrity. Keep the rest of the text corner exactly as it is. Its current dimensions and fit are already correct, so do not redesign or unnecessarily modify it.</p>
+            <p><b>2. Make the back of the device more rounded.</b> I showed the current model to my professor, and he suggested making the back section of the device more rounded and ergonomic. I have attached a side-view reference image to illustrate the shape I have in mind. Please use it to understand the intended curvature and modify the back geometry accordingly. The goal is to create a smoother, more rounded transition along the rear part of the casing, rather than keeping the current flatter, more angular appearance».</p>
+          </blockquote>
+          <dl><div><dt>Etapa</dt><dd>Iteración del modelo 3D</dd></div><div><dt>Tipo de apoyo</dt><dd>Modificación del modelo existente</dd></div><div><dt>Decisión humana</dt><dd>Conservar la esquina de texto ya impresa, corregir el espacio de la cámara y redondear la parte trasera por sugerencia del profesor</dd></div></dl>
+        </details>
+      </div>
+      <p class="decided"><strong>Lo que decidió el equipo:</strong> nombre y eslogan, paleta, identidad visual, módulos, familia de ejemplo, funcionalidades, configuración del soporte, materiales y dirección general.</p>
+    </div>
+  </section>
+
+  <!-- ============ PRUEBAS ============ -->
+  <section class="chapter z-indigo" id="pruebas" data-name="Pruebas" aria-labelledby="h-pruebas">
+    <div class="rail"><div class="plate"><span class="plate-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span class="plate-name">Pruebas</span><span class="plate-here">Estás aquí</span></div></div>
+    <div class="body">
+      <h2 id="h-pruebas">Una exploración inicial, dicha con honestidad</h2>
+      <div class="test">
+        <dl class="spec spec-dark">
+          <div><dt>Objetivo</dt><dd>Explorar la comprensión general de la interfaz y su navegación.</dd></div>
+          <div><dt>Participantes</dt><dd>Aproximadamente cinco personas del equipo y compañeros.</dd></div>
+          <div><dt>Método</dt><dd>Exploración libre, sin tareas ni protocolo formal.</dd></div>
+          <div><dt>Limitación</dt><dd>No hubo pruebas con pacientes (por higiene y condiciones hospitalarias) ni evaluación clínica. No hay resultados cuantitativos.</dd></div>
+          <div><dt>Próximo paso</dt><dd>Pruebas estructuradas con usuarios y personal de salud, con higiene, consentimiento y autorización institucional.</dd></div>
+        </dl>
+        <div class="people" role="img" aria-label="Cerca de cinco participantes: personas del equipo y compañeros. Ningún paciente.">
+          <div class="people-row">
+            <svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>
+          </div>
+          <p><b>≈ 5</b> participantes<br>equipo y compañeros</p>
+          <p class="people-zero"><b>0</b> pacientes</p>
+        </div>
+      </div>
+
+      <h3>Criterios para evaluar más adelante</h3>
+      <p class="fine">No son resultados: es lo que se medirá en las pruebas estructuradas.</p>
+      <ul class="crit">
+        <li>Comprensión de módulos</li><li>Búsqueda de información</li><li>Legibilidad</li><li>Iconos</li><li>Navegación</li><li>Controles</li><li>Comodidad y estabilidad del dispositivo</li><li>Materiales y limpieza</li>
+      </ul>
+
+      <h3>Hacia el producto final</h3>
+      <ul class="todo">
+        <li>Materiales aptos para limpieza y desinfección</li>
+        <li>Estabilidad y resistencia</li>
+        <li>Pruebas en un contexto autorizado</li>
+        <li>Un sistema de fabricación replicable</li>
+        <li>Conectividad y gestión segura de la información</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ EQUIPO ============ -->
+  <section class="chapter z-light" id="equipo" data-name="Equipo" aria-labelledby="h-equipo">
+    <div class="rail"><div class="plate"><span class="plate-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><span class="plate-name">Equipo</span><span class="plate-here">Estás aquí</span></div></div>
+    <div class="body">
+      <h2 id="h-equipo">Equipo</h2>
+      <dl class="board board-team">
+        <div class="board-row"><dt>Danna Henao</dt><dd>Página de presentación y documentación visual</dd></div>
+        <div class="board-row"><dt>Isabella Trujillo</dt><dd>Desarrollo de la aplicación SYNK</dd></div>
+        <div class="board-row"><dt>Daniela Valencia</dt><dd>Modelado 3D y aporte del iPad del prototipo</dd></div>
+        <div class="board-row"><dt>Ana Arias</dt><dd>Modelado 3D junto con Daniela Valencia</dd></div>
+      </dl>
+
+      <h2 class="h2-next">Conclusiones y próximos pasos</h2>
+      <p class="lead">SYNK explora cómo el Diseño Industrial puede integrar objetos físicos, interfaces digitales e IA en contextos de cuidado: un concepto que evolucionó de NEXO, una aplicación navegable, un prototipo de alta fidelidad impreso en 3D y una colaboración humano-IA. El producto final propuesto integra la pantalla en el dispositivo. Falta lo más importante: probarlo con usuarios reales y personal de salud.</p>
+      <p class="closing">La tecnología también puede diseñarse para acercarnos a lo que nos hace sentir acompañados.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="https://isatrujill0.github.io/Delirio/" target="_blank" rel="noopener"><span>Abrir la app</span><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a class="btn btn-line" href="#top"><span>Volver al inicio</span><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FUENTES ============ -->
+  <section class="chapter z-deep" id="fuentes" data-name="Fuentes" aria-labelledby="h-fuentes">
+    <div class="rail"><div class="plate"><span class="plate-ic"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span class="plate-name">Fuentes</span><span class="plate-here">Estás aquí</span></div></div>
+    <div class="body">
+      <h2 id="h-fuentes" class="h2-sm">Referencias</h2>
+      <ol class="refs">
+        <li>Society of Critical Care Medicine. <cite>Guidelines for the Prevention and Management of Pain, Agitation/Sedation, Delirium, Immobility, and Sleep Disruption in Adult Patients in the ICU</cite> (PADIS, 2018). <a href="https://www.sccm.org/clinical-resources/guidelines/guidelines/guidelines-for-the-prevention-and-management-of-pa" target="_blank" rel="noopener">Ver la guía</a></li>
+        <li>Society of Critical Care Medicine. <cite>Guidelines on Family-Centered Care for Adult ICUs</cite> (2024). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13537439/" target="_blank" rel="noopener">Ver la guía</a></li>
+        <li>NICE. <cite>Delirium: prevention, diagnosis and management in hospital and long-term care</cite> (CG103). <a href="https://www.nice.org.uk/guidance/cg103/chapter/Recommendations" target="_blank" rel="noopener">Ver las recomendaciones</a></li>
+        <li><cite>The effectiveness of family participation interventions for the prevention of delirium in intensive care units: a systematic review</cite> (2025). <a href="https://pubmed.ncbi.nlm.nih.gov/40024138/" target="_blank" rel="noopener">Ver en PubMed</a></li>
+        <li><cite>Family involvement in preventing delirium in critically ill patients: a systematic review and meta-analysis</cite> (2024). <a href="https://pubmed.ncbi.nlm.nih.gov/39486106/" target="_blank" rel="noopener">Ver en PubMed</a></li>
+      </ol>
+      <p class="colophon">SYNK · Proyecto de Diseño Industrial, 2026. Datos de la aplicación: demostración.</p>
+    </div>
+  </section>
+</div>
+</main>
+
+<dialog class="lightbox" aria-label="Foto ampliada">
+  <figure><img src="assets/img/tapa-frontal.webp" alt=""><figcaption></figcaption></figure>
+  <button class="lb-btn lb-prev" type="button" aria-label="Anterior"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>
+  <button class="lb-btn lb-next" type="button" aria-label="Siguiente"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+  <button class="lb-btn lb-close" type="button" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+</dialog>
+
+<script src="main.js" defer></script>
+</body>
+</html>
