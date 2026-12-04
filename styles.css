@@ -1004,3 +1004,49 @@ h2.rv.in { color: inherit; filter: none; }
 @media (prefers-reduced-motion: reduce) {
   .rv, .rv-group > * { opacity: 1 !important; translate: none !important; scale: none !important; filter: none !important; }
 }
+
+/* ---------- Al pasar de etapa ----------
+   El panel nuevo entra desde el lado hacia el que se avanza, su contenido llega en cascada,
+   la vía se llena con un brillo y la parada destino rebota y suelta un anillo. Solo tras un clic. */
+.js [data-tabs][data-dir="fwd"] { --from: 40px; }
+.js [data-tabs][data-dir="back"] { --from: -40px; }
+.js [data-tabs][data-dir] .step:not([hidden]) { animation: pane-fade 0.35s var(--ease); }
+.js [data-tabs][data-dir] .step:not([hidden]) :is(.step-copy > *, .step-tiles li, h4, .step-grid > div, .touch) {
+  animation: pane-in 0.55s var(--ease) backwards;
+}
+.js [data-tabs][data-dir] .step:not([hidden]) :is(.step-copy > :nth-child(2), .step-tiles li:nth-child(1), .step-grid > :nth-child(1)) { animation-delay: 0.06s; }
+.js [data-tabs][data-dir] .step:not([hidden]) :is(.step-copy > :nth-child(3), .step-tiles li:nth-child(2), .step-grid > :nth-child(2)) { animation-delay: 0.12s; }
+.js [data-tabs][data-dir] .step:not([hidden]) :is(.step-copy > :nth-child(4), .step-grid > :nth-child(3)) { animation-delay: 0.18s; }
+.js [data-tabs][data-dir] .step:not([hidden]) .touch { animation-delay: 0.24s; }
+/* el render se descubre desde el lado al que se va */
+.js [data-tabs][data-dir] .step:not([hidden]) .step-zoom { animation: media-in 0.7s var(--ease) 0.08s backwards; }
+.js [data-tabs][data-dir="back"] .step:not([hidden]) .step-zoom { animation-name: media-in-back; }
+/* la alternativa elegida se corona una vez */
+.js [data-tabs][data-dir] .step:not([hidden]) .step-zoom.is-chosen { animation: media-in 0.7s var(--ease) 0.08s backwards, crown 1.2s var(--ease) 0.75s; }
+.js [data-tabs][data-dir="back"] .step:not([hidden]) .step-zoom.is-chosen { animation-name: media-in-back, crown; }
+/* pantallas de la app: también según la dirección */
+.js .modules[data-dir] .module-panel:not([hidden]) .device { animation: pane-in-device 0.55s var(--ease); }
+.js .modules[data-dir] .module-panel:not([hidden]) .module-text { animation: pane-in 0.55s var(--ease) 0.08s backwards; }
+@keyframes pane-fade { from { opacity: 0; } }
+@keyframes pane-in { from { opacity: 0; translate: var(--from, 40px) 0; } }
+@keyframes pane-in-device { from { opacity: 0; translate: var(--from, 40px) 0; scale: 0.98; } }
+@keyframes media-in { from { opacity: 0; clip-path: inset(0 0 0 100% round 18px); scale: 1.04; } }
+@keyframes media-in-back { from { opacity: 0; clip-path: inset(0 100% 0 0 round 18px); scale: 1.04; } }
+@keyframes crown { 50% { box-shadow: 0 0 0 3px var(--lav), 0 0 0 18px rgb(169 154 251 / 0.3); } }
+
+/* la vía brilla mientras avanza */
+.track::after { transition: width 0.6s var(--ease); box-shadow: 0 0 12px 1px rgb(122 79 217 / 0.4); }
+.track-time::after { box-shadow: 0 0 14px 2px rgb(169 154 251 / 0.55); }
+/* hacia adelante, la parada se enciende cuando llega la línea */
+.js [data-tabs][data-dir="fwd"] .track [role="tab"][aria-selected="true"] .stop { transition-delay: 0.18s; }
+/* la parada destino rebota y suelta un anillo */
+.stop { position: relative; }
+.stop::after {
+  content: ''; position: absolute; inset: -2px; border-radius: 50%; pointer-events: none;
+  border: 2px solid var(--violet); opacity: 0;
+}
+.track-time .stop::after { border-color: var(--lav); }
+.js [data-tabs][data-dir] .track [role="tab"][aria-selected="true"] .stop { animation: stop-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s backwards; }
+.js [data-tabs][data-dir] .track [role="tab"][aria-selected="true"] .stop::after { animation: stop-ring 0.8s var(--ease) 0.2s; }
+@keyframes stop-pop { from { scale: 0.82; } }
+@keyframes stop-ring { from { opacity: 0.8; scale: 1; } to { opacity: 0; scale: 1.9; } }

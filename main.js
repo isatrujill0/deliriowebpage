@@ -145,6 +145,9 @@
     track.style.setProperty('--n', tabs.length);
 
     function select(i, focus, user = true) {
+      // la dirección (adelante o atrás) decide desde qué lado entra el panel nuevo
+      const was = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+      if (user && was !== -1 && was !== i) box.dataset.dir = i > was ? 'fwd' : 'back';
       tabs.forEach((t, j) => {
         const on = i === j;
         t.setAttribute('aria-selected', on);
