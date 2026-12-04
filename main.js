@@ -168,7 +168,7 @@
     $('.lb-prev', box).hidden = $('.lb-next', box).hidden = group.length < 2;
   }
   $$('.zoom').forEach((z) => z.addEventListener('click', () => {
-    group = $$('.zoom', z.closest('.gallery, .screens'));
+    group = $$('.zoom', z.closest('.gallery, .screens, .alts'));
     show(group.indexOf(z));
     box.showModal();
   }));

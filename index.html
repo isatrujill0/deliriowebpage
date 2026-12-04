@@ -32,6 +32,7 @@
     <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
     <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
     <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
     <symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
@@ -278,29 +279,80 @@
         <div class="step-nav"><button class="btn-round" type="button" data-prev aria-label="Etapa anterior"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button><button class="btn-round" type="button" data-next aria-label="Etapa siguiente"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>
       </div>
 
-      <h3>Tres direcciones exploradas</h3>
-      <p class="fine">Reconstrucciones conceptuales, no prototipos construidos. La lectura es cualitativa y no una matriz formal de evaluación. Se desarrolló la alternativa 2.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Comparación de las tres direcciones">
-        <table class="compare">
-          <thead>
-            <tr>
-              <th scope="col"><span class="sr">Criterio</span></th>
-              <th scope="col"><span class="alt-n">1</span>NEXO<small>Dispositivo autónomo con pantalla, controles físicos y altavoz.</small></th>
-              <th scope="col" class="is-chosen"><span class="alt-n">2</span>SYNK <em>elegida</em><small>Pantalla integrada y una interfaz digital que reúne las funciones. En el prototipo se simula con un iPad en una estructura impresa.</small></th>
-              <th scope="col"><span class="alt-n">3</span>SYNK modular<small>Dispositivo modular y adaptable con experiencia digital centralizada.</small></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Claridad de uso</th><td data-v="2">Media</td><td data-v="3" class="is-chosen">Alta</td><td data-v="2">Media</td></tr>
-            <tr><th scope="row">Flexibilidad</th><td data-v="1">Baja</td><td data-v="2" class="is-chosen">Media</td><td data-v="3">Alta</td></tr>
-            <tr><th scope="row">Posibilidad de actualización</th><td data-v="1">Baja</td><td data-v="3" class="is-chosen">Alta</td><td data-v="3">Alta</td></tr>
-            <tr><th scope="row">Complejidad de fabricación</th><td data-v="3">Alta</td><td data-v="2" class="is-chosen">Media</td><td data-v="3">Alta</td></tr>
-            <tr><th scope="row">Integración físico-digital</th><td data-v="2">Media</td><td data-v="3" class="is-chosen">Alta</td><td data-v="3">Alta</td></tr>
-            <tr><th scope="row">Accesibilidad</th><td data-v="2">Media</td><td data-v="3" class="is-chosen">Alta</td><td data-v="2">Media</td></tr>
-            <tr><th scope="row">Viabilidad de prototipado</th><td data-v="1">Baja</td><td data-v="3" class="is-chosen">Alta</td><td data-v="2">Media</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h3>Tres alternativas, una elegida</h3>
+      <p class="fine">Renders conceptuales del equipo, en el orden en que se pensaron. Se desarrolló la alternativa 3, que es la base del prototipo impreso.</p>
+      <ol class="alts">
+        <li class="alt">
+          <button class="zoom alt-img" type="button" data-zoom="assets/img/alt-1-nexo.webp" data-cap="Alternativa 1 · NEXO: indicador de tiempo y lugar, con pantalla estática y botones físicos.">
+            <img src="assets/img/alt-1-nexo.webp" width="877" height="805" loading="lazy" alt="Render de NEXO: un dispositivo color crema con franja verde, una luz cálida arriba y botones físicos de reproducir, pausar y campana. La pantalla muestra la fecha, la hora, la ubicación en la UCI, una foto de familia y un mensaje.">
+            <span class="alt-stamp">Descartada</span>
+          </button>
+          <div class="alt-body">
+            <p class="alt-k"><span class="alt-n">1</span>NEXO</p>
+            <h4>Un indicador de tiempo y lugar</h4>
+            <p>Un dispositivo que le decía a la persona qué día y qué hora era y dónde estaba, con botones físicos y altavoz.</p>
+            <dl class="alt-why">
+              <div class="why-yes"><dt><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Lo que aportó</dt><dd>La idea base: orientar a la persona en el tiempo y el espacio, y acercarle a su familia.</dd></div>
+              <div class="why-no"><dt><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Por qué se descartó</dt><dd>Se descartó de inmediato. Su color no transmitía lo que buscábamos: el morado del acompañamiento, la tranquilidad y lo dinámico. Y su pantalla era estática: no tenía interfaces para que la persona se distrajera con actividades o con sus gustos.</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="alt">
+          <button class="zoom alt-img" type="button" data-zoom="assets/img/alt-2-synk-desmontable.webp" data-cap="Alternativa 2 · SYNK con soporte desmontable: carcasa rectangular; sin el soporte queda como tablet.">
+            <img src="assets/img/alt-2-synk-desmontable.webp" width="940" height="702" loading="lazy" alt="Render de la alternativa 2: una carcasa blanca rectangular con el nombre SYNK, botones de volumen y reproducción, y un soporte trasero. La pantalla muestra la interfaz morada de SYNK con sus cuatro módulos.">
+            <span class="alt-stamp">Descartada</span>
+          </button>
+          <div class="alt-body">
+            <p class="alt-k"><span class="alt-n">2</span>SYNK desmontable</p>
+            <h4>Llega la interfaz; el soporte se quita</h4>
+            <p>Nace el nombre SYNK y la interfaz integrada, con una tipografía, un fondo e íconos más claros y coherentes con la propuesta. La carcasa se vuelve más rectangular y el soporte trasero se puede quitar: con él es un dispositivo rígido; sin él, solo una tablet.</p>
+            <dl class="alt-why">
+              <div class="why-yes"><dt><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Lo que aportó</dt><dd>La identidad visual y la interfaz que se mantuvieron hasta el final.</dd></div>
+              <div class="why-no"><dt><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Por qué no siguió</dt><dd>El soporte removible repartía el diseño entre dos usos, tablet y dispositivo fijo. En la comparación quedó con claridad de uso media, fabricación más compleja y menos viable para prototipar.</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="alt is-chosen">
+          <button class="zoom alt-img" type="button" data-zoom="assets/img/alt-3-synk-rigida.webp" data-cap="Alternativa 3 · SYNK rígida, la elegida: carcasa fluida con la parte trasera de una sola pieza.">
+            <img src="assets/img/alt-3-synk-rigida.webp" width="1097" height="785" loading="lazy" alt="Render de la alternativa 3: una carcasa blanca de formas más suaves, con la parte trasera de una sola pieza, una luz lavanda en la base, botones de volumen, reproducción y una campana. La pantalla muestra la interfaz morada de SYNK.">
+            <span class="alt-stamp">Elegida</span>
+          </button>
+          <div class="alt-body">
+            <p class="alt-k"><span class="alt-n">3</span>SYNK rígida</p>
+            <h4>Una sola pieza, pensada para estar junto a la cama</h4>
+            <p>El cambio está en la carcasa: una forma más fluida y una parte trasera de una sola pieza que no se quita. Es un aparato completamente rígido porque se pensó desde el principio como dispositivo, no como tablet.</p>
+            <dl class="alt-why">
+              <div class="why-yes"><dt><svg class="ic" aria-hidden="true"><use href="#i-tick"/></svg>Por qué se eligió</dt><dd>Conserva la interfaz y la identidad de la alternativa 2 y le da un solo uso: un objeto estable, sin piezas que se separen. En la comparación tuvo claridad de uso, accesibilidad y viabilidad de prototipado altas, con una fabricación de complejidad media. En el prototipo, la pantalla se simula con un iPad dentro de la carcasa impresa.</dd></div>
+            </dl>
+          </div>
+        </li>
+      </ol>
+
+      <details class="alt-criteria">
+        <summary><span>Ver la comparación por criterios</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="fine">Lectura cualitativa del equipo, no una matriz formal de evaluación.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Comparación de las tres alternativas por criterios">
+          <table class="compare">
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr">Criterio</span></th>
+                <th scope="col"><span class="alt-n">1</span>NEXO</th>
+                <th scope="col"><span class="alt-n">2</span>SYNK desmontable</th>
+                <th scope="col" class="is-chosen"><span class="alt-n">3</span>SYNK rígida <em>elegida</em></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Claridad de uso</th><td data-v="2">Media</td><td data-v="2">Media</td><td data-v="3" class="is-chosen">Alta</td></tr>
+              <tr><th scope="row">Flexibilidad</th><td data-v="1">Baja</td><td data-v="3">Alta</td><td data-v="2" class="is-chosen">Media</td></tr>
+              <tr><th scope="row">Posibilidad de actualización</th><td data-v="1">Baja</td><td data-v="3">Alta</td><td data-v="3" class="is-chosen">Alta</td></tr>
+              <tr><th scope="row">Complejidad de fabricación</th><td data-v="3">Alta</td><td data-v="3">Alta</td><td data-v="2" class="is-chosen">Media</td></tr>
+              <tr><th scope="row">Integración físico-digital</th><td data-v="2">Media</td><td data-v="3">Alta</td><td data-v="3" class="is-chosen">Alta</td></tr>
+              <tr><th scope="row">Accesibilidad</th><td data-v="2">Media</td><td data-v="2">Media</td><td data-v="3" class="is-chosen">Alta</td></tr>
+              <tr><th scope="row">Viabilidad de prototipado</th><td data-v="1">Baja</td><td data-v="2">Media</td><td data-v="3" class="is-chosen">Alta</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
 
       <h3>Concepto seleccionado: SYNK</h3>
       <dl class="spec">
