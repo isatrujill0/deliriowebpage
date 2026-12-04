@@ -279,9 +279,12 @@
         <div class="step-nav"><button class="btn-round" type="button" data-prev aria-label="Etapa anterior"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button><button class="btn-round" type="button" data-next aria-label="Etapa siguiente"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>
       </div>
 
-      <h3>Tres alternativas, una elegida</h3>
-      <p class="fine">Renders conceptuales del equipo, en el orden en que se pensaron. Se desarrolló la alternativa 3, que es la base del prototipo impreso.</p>
-      <ol class="alts">
+      <div class="alts-slide" id="alternativas">
+        <div class="alts-head">
+          <h3>Tres alternativas, una elegida</h3>
+          <p class="fine">Renders del equipo, en el orden en que se pensaron. La 3 es la base del prototipo impreso.</p>
+        </div>
+        <ol class="alts">
         <li class="alt">
           <button class="zoom alt-img" type="button" data-zoom="assets/img/alt-1-nexo.webp" data-cap="Alternativa 1 · NEXO: indicador de tiempo y lugar, con pantalla estática y botones físicos.">
             <img src="assets/img/alt-1-nexo.webp" width="877" height="805" loading="lazy" alt="Render de NEXO: un dispositivo color crema con franja verde, una luz cálida arriba y botones físicos de reproducir, pausar y campana. La pantalla muestra la fecha, la hora, la ubicación en la UCI, una foto de familia y un mensaje.">
@@ -289,12 +292,8 @@
           </button>
           <div class="alt-body">
             <p class="alt-k"><span class="alt-n">1</span>NEXO</p>
-            <h4>Un indicador de tiempo y lugar</h4>
-            <p>Un dispositivo que le decía a la persona qué día y qué hora era y dónde estaba, con botones físicos y altavoz.</p>
-            <dl class="alt-why">
-              <div class="why-yes"><dt><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Lo que aportó</dt><dd>La idea base: orientar a la persona en el tiempo y el espacio, y acercarle a su familia.</dd></div>
-              <div class="why-no"><dt><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Por qué se descartó</dt><dd>Se descartó de inmediato. Su color no transmitía lo que buscábamos: el morado del acompañamiento, la tranquilidad y lo dinámico. Y su pantalla era estática: no tenía interfaces para que la persona se distrajera con actividades o con sus gustos.</dd></div>
-            </dl>
+            <h4>Indicador de tiempo y lugar</h4>
+            <dl class="alt-why"><div class="why-yes"><dt><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Aportó</dt><dd><ul><li>La idea: orientar en tiempo y lugar.</li></ul></dd></div><div class="why-no"><dt><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Por qué no</dt><dd><ul><li>Sus colores no transmitían calma ni acompañamiento.</li><li>Pantalla estática, sin actividades ni gustos.</li></ul></dd></div></dl>
           </div>
         </li>
         <li class="alt">
@@ -304,12 +303,8 @@
           </button>
           <div class="alt-body">
             <p class="alt-k"><span class="alt-n">2</span>SYNK desmontable</p>
-            <h4>Llega la interfaz; el soporte se quita</h4>
-            <p>Nace el nombre SYNK y la interfaz integrada, con una tipografía, un fondo e íconos más claros y coherentes con la propuesta. La carcasa se vuelve más rectangular y el soporte trasero se puede quitar: con él es un dispositivo rígido; sin él, solo una tablet.</p>
-            <dl class="alt-why">
-              <div class="why-yes"><dt><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Lo que aportó</dt><dd>La identidad visual y la interfaz que se mantuvieron hasta el final.</dd></div>
-              <div class="why-no"><dt><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Por qué no siguió</dt><dd>El soporte removible repartía el diseño entre dos usos, tablet y dispositivo fijo. En la comparación quedó con claridad de uso media, fabricación más compleja y menos viable para prototipar.</dd></div>
-            </dl>
+            <h4>Interfaz nueva, soporte removible</h4>
+            <dl class="alt-why"><div class="why-yes"><dt><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Aportó</dt><dd><ul><li>Nombre, interfaz e identidad visual.</li></ul></dd></div><div class="why-no"><dt><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Por qué no</dt><dd><ul><li>Dos usos a medias: tablet y dispositivo.</li><li>Fabricación más compleja.</li></ul></dd></div></dl>
           </div>
         </li>
         <li class="alt is-chosen">
@@ -319,14 +314,12 @@
           </button>
           <div class="alt-body">
             <p class="alt-k"><span class="alt-n">3</span>SYNK rígida</p>
-            <h4>Una sola pieza, pensada para estar junto a la cama</h4>
-            <p>El cambio está en la carcasa: una forma más fluida y una parte trasera de una sola pieza que no se quita. Es un aparato completamente rígido porque se pensó desde el principio como dispositivo, no como tablet.</p>
-            <dl class="alt-why">
-              <div class="why-yes"><dt><svg class="ic" aria-hidden="true"><use href="#i-tick"/></svg>Por qué se eligió</dt><dd>Conserva la interfaz y la identidad de la alternativa 2 y le da un solo uso: un objeto estable, sin piezas que se separen. En la comparación tuvo claridad de uso, accesibilidad y viabilidad de prototipado altas, con una fabricación de complejidad media. En el prototipo, la pantalla se simula con un iPad dentro de la carcasa impresa.</dd></div>
-            </dl>
+            <h4>Una sola pieza, junto a la cama</h4>
+            <dl class="alt-why"><div class="why-yes"><dt><svg class="ic" aria-hidden="true"><use href="#i-tick"/></svg>Por qué sí</dt><dd><ul><li>Carcasa de una pieza: estable, sin partes sueltas.</li><li>Conserva la interfaz de la 2.</li><li>Más clara, accesible y viable de prototipar.</li></ul></dd></div></dl>
           </div>
         </li>
-      </ol>
+        </ol>
+      </div>
 
       <details class="alt-criteria">
         <summary><span>Ver la comparación por criterios</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
