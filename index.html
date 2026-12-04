@@ -11,7 +11,7 @@
 <meta property="og:image" content="assets/img/app-inicio.webp">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -63,10 +63,10 @@
       <ol class="dir-list" id="dir-list">
         <li><a href="#contexto"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg>Contexto</a></li>
         <li><a href="#proceso"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg>Proceso</a></li>
-        <li><a href="#prototipo"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg>Prototipo</a></li>
-        <li><a href="#app"><svg class="ic" aria-hidden="true"><use href="#i-tablet"/></svg>Aplicación</a></li>
-        <li><a href="#ia"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>IA</a></li>
+        <li><a href="#app"><svg class="ic" aria-hidden="true"><use href="#i-tablet"/></svg>Prototipo digital</a></li>
+        <li><a href="#prototipo"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg>Prototipo físico</a></li>
         <li><a href="#pruebas"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Pruebas</a></li>
+        <li><a href="#ia"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>IA</a></li>
         <li><a href="#equipo"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Equipo</a></li>
         <li><a href="#fuentes"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Fuentes</a></li>
       </ol>
@@ -303,17 +303,74 @@
         <div><dt>Producto propuesto</dt><dd>Un dispositivo con la pantalla integrada, no un iPad dentro de un soporte.</dd></div>
       </dl>
 
+    </div>
+  </section>
+
+  <!-- ============ APLICACIÓN ============ -->
+  <section class="chapter z-blue" id="app" data-name="Prototipo digital" aria-labelledby="h-app">
+    <div class="rail"><div class="plate"><span class="plate-ic"><svg class="ic" aria-hidden="true"><use href="#i-tablet"/></svg></span><span class="plate-name">Prototipo digital</span><span class="plate-here">Estás aquí</span></div></div>
+    <div class="body">
+      <h2 id="h-app">Cuatro módulos, una pantalla</h2>
+      <p class="lead">La aplicación ya existe y se puede abrir en <a href="https://isatrujill0.github.io/Delirio/" target="_blank" rel="noopener">isatrujill0.github.io/Delirio</a>. Las pantallas de esta sección son capturas reales, con datos de demostración.</p>
+
       <h3>Identidad visual</h3>
       <p>Tranquilidad, confianza, cercanía y sofisticación tecnológica, con glassmorphism, soft UI, gradientes y ondas que representan la sincronía.</p>
       <ul class="chips" aria-label="Paleta de SYNK"><li style="--c:#202A85"><span>#202A85</span></li><li style="--c:#303FA8"><span>#303FA8</span></li><li style="--c:#6475ED"><span>#6475ED</span></li><li style="--c:#A99AFB" class="on-light"><span>#A99AFB</span></li><li style="--c:#9A69EF"><span>#9A69EF</span></li><li style="--c:#F7F8FF" class="on-light"><span>#F7F8FF</span></li><li style="--c:#BFC7EA" class="on-light"><span>#BFC7EA</span></li></ul>
+
+      <h3>Los cuatro módulos</h3>
+      <div class="modules" data-tabs>
+        <div class="module-tabs" role="tablist" aria-label="Módulos de la aplicación">
+          <button role="tab" id="t-inicio" aria-controls="p-inicio" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg>Inicio</button>
+          <button role="tab" id="t-gente" aria-controls="p-gente" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Mi gente</button>
+          <button role="tab" id="t-mundo" aria-controls="p-mundo" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg>Mi mundo</button>
+          <button role="tab" id="t-cuidado" aria-controls="p-cuidado" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>Mi cuidado</button>
+        </div>
+        <div class="module-panel" role="tabpanel" id="p-inicio" aria-labelledby="t-inicio">
+          <div class="device"><img src="assets/img/app-inicio.webp" width="1600" height="1112" loading="lazy" alt="Inicio: saludo, fecha, reloj en vivo, foto de la familia, aviso de mensajes nuevos, ubicación, tarjeta de bienestar y clima de ejemplo."></div>
+          <div class="module-text"><h3>Inicio</h3><p>Pantalla principal: saludo, fecha y reloj en vivo, fotografía familiar, ubicación, tarjetas informativas, accesos rápidos y controles de audio.</p></div>
+        </div>
+        <div class="module-panel" role="tabpanel" id="p-gente" aria-labelledby="t-gente">
+          <div class="device"><img src="assets/img/app-gente.webp" width="1600" height="1112" loading="lazy" alt="Mi gente: carrusel con las fotos de Bryan, Mamá y Papá; a la derecha, el perfil de Mamá con los botones Mensajes y Videollamada y su último mensaje."></div>
+          <div class="module-text"><h3>Mi gente</h3><p>Perfiles, álbum de recuerdos, mensajes locales, fotos y notas de voz. La videollamada es simulada y los contactos se pueden crear, editar y eliminar.</p></div>
+        </div>
+        <div class="module-panel" role="tabpanel" id="p-mundo" aria-labelledby="t-mundo">
+          <div class="device"><img src="assets/img/app-mundo.webp" width="1600" height="1112" loading="lazy" alt="Mi mundo: Mi playlist, música y sonidos de naturaleza, juegos cognitivos (El despertar del paisaje, Vuelo del colibrí, Eco de luces, Completa el refrán) y relajación (respiración guiada, meditación, sonidos relajantes)."></div>
+          <div class="module-text"><h3>Mi mundo</h3><p>Música, recuerdos, juegos cognitivos (El despertar del paisaje, Vuelo del colibrí, Eco de luces, Completa el refrán) y relajación.</p></div>
+        </div>
+        <div class="module-panel" role="tabpanel" id="p-cuidado" aria-labelledby="t-cuidado">
+          <div class="device"><img src="assets/img/app-cuidado.webp" width="1600" height="1112" loading="lazy" alt="Mi cuidado: nota del equipo de salud, «¿Cómo te sientes hoy?», monitor con signos vitales marcados como datos simulados, lo próximo (tratamiento y procedimiento de ejemplo) y la gráfica de ánimo de los últimos 7 días."></div>
+          <div class="module-text"><h3>Mi cuidado</h3><p>Nota del equipo de salud, estado de ánimo con gráfica, monitor con valores simulados, tratamientos, procedimientos y recomendaciones. Información demostrativa.</p></div>
+        </div>
+      </div>
+
+      <h3>Más pantallas</h3>
+      <div class="screens">
+        <figure>
+          <button class="zoom device device-sm" type="button" data-zoom="assets/img/app-chat.webp" data-cap="Chat con Mamá: una nota de voz y una foto de Mamá con Leslie con el texto «Mira esta foto de nosotras», marcadas como ejemplo." aria-label="Ampliar pantalla"><img src="assets/img/app-chat.webp" width="1600" height="1112" loading="lazy" alt="Chat con Mamá: una nota de voz y una foto de Mamá con Leslie con el texto «Mira esta foto de nosotras», marcadas como ejemplo."><span class="zoom-ic"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+          <figcaption><b>Mensajes</b> Chat por persona con texto, fotos y notas de voz.</figcaption>
+        </figure>
+        <figure>
+          <button class="zoom device device-sm" type="button" data-zoom="assets/img/app-recuerdos.webp" data-cap="Recuerdos: fotos de viajes de la familia en Machu Picchu, el Taj Mahal y el Cristo Redentor." aria-label="Ampliar pantalla"><img src="assets/img/app-recuerdos.webp" width="1600" height="1112" loading="lazy" alt="Recuerdos: fotos de viajes de la familia en Machu Picchu, el Taj Mahal y el Cristo Redentor."><span class="zoom-ic"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+          <figcaption><b>Recuerdos</b> Viajes y fotos de la familia, en pase automático.</figcaption>
+        </figure>
+        <figure>
+          <button class="zoom device device-sm" type="button" data-zoom="assets/img/app-campana.webp" data-cap="Llamar a la enfermera: un botón grande y motivos como «Tengo dolor» o «Necesito ir al baño», con el aviso de que en el prototipo el llamado es una demostración." aria-label="Ampliar pantalla"><img src="assets/img/app-campana.webp" width="1600" height="1112" loading="lazy" alt="Llamar a la enfermera: un botón grande y motivos como «Tengo dolor» o «Necesito ir al baño», con el aviso de que en el prototipo el llamado es una demostración."><span class="zoom-ic"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+          <figcaption><b>Campana</b> Llamar a la enfermera desde cualquier pantalla (simulado).</figcaption>
+        </figure>
+      </div>
+
+      <div class="notice notice-on-dark">
+        <svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>
+        <p>Los datos de paciente, familiares, mensajes, tratamientos y signos vitales son demostrativos y no sustituyen la valoración médica. La videollamada y la llamada a enfermería son simuladas. No hay conexión con monitores, historias clínicas ni sistemas hospitalarios. La IA generativa se usó para diseñar y desarrollar; no funciona dentro de la aplicación.</p>
+      </div>
     </div>
   </section>
 
   <!-- ============ PROTOTIPO ============ -->
-  <section class="chapter z-light" id="prototipo" data-name="Prototipo" aria-labelledby="h-prototipo">
-    <div class="rail"><div class="plate"><span class="plate-ic"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span><span class="plate-name">Prototipo</span><span class="plate-here">Estás aquí</span></div></div>
+  <section class="chapter z-light" id="prototipo" data-name="Prototipo físico" aria-labelledby="h-prototipo">
+    <div class="rail"><div class="plate"><span class="plate-ic"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span><span class="plate-name">Prototipo físico</span><span class="plate-here">Estás aquí</span></div></div>
     <div class="body">
-      <h2 id="h-prototipo">Cómo hicimos el prototipo</h2>
+      <h2 id="h-prototipo">Cómo hicimos el prototipo físico</h2>
       <p class="lead">Para probar y mostrar la propuesta construimos un prototipo de alta fidelidad: un iPad Air de 11 pulgadas en horizontal, alojado en una base impresa en 3D y cerrado con una tapa. Ese soporte es una solución del prototipo; en el producto final la pantalla va integrada.</p>
 
       <div class="explode">
@@ -401,58 +458,42 @@
     </div>
   </section>
 
-  <!-- ============ APLICACIÓN ============ -->
-  <section class="chapter z-blue" id="app" data-name="Aplicación" aria-labelledby="h-app">
-    <div class="rail"><div class="plate"><span class="plate-ic"><svg class="ic" aria-hidden="true"><use href="#i-tablet"/></svg></span><span class="plate-name">Aplicación</span><span class="plate-here">Estás aquí</span></div></div>
+  <!-- ============ PRUEBAS ============ -->
+  <section class="chapter z-indigo" id="pruebas" data-name="Pruebas" aria-labelledby="h-pruebas">
+    <div class="rail"><div class="plate"><span class="plate-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span class="plate-name">Pruebas</span><span class="plate-here">Estás aquí</span></div></div>
     <div class="body">
-      <h2 id="h-app">Cuatro módulos, una pantalla</h2>
-      <p class="lead">La aplicación ya existe y se puede abrir en <a href="https://isatrujill0.github.io/Delirio/" target="_blank" rel="noopener">isatrujill0.github.io/Delirio</a>. Las pantallas de esta sección son capturas reales, con datos de demostración.</p>
-
-      <div class="modules" data-tabs>
-        <div class="module-tabs" role="tablist" aria-label="Módulos de la aplicación">
-          <button role="tab" id="t-inicio" aria-controls="p-inicio" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg>Inicio</button>
-          <button role="tab" id="t-gente" aria-controls="p-gente" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Mi gente</button>
-          <button role="tab" id="t-mundo" aria-controls="p-mundo" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg>Mi mundo</button>
-          <button role="tab" id="t-cuidado" aria-controls="p-cuidado" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>Mi cuidado</button>
-        </div>
-        <div class="module-panel" role="tabpanel" id="p-inicio" aria-labelledby="t-inicio">
-          <div class="device"><img src="assets/img/app-inicio.webp" width="1600" height="1112" loading="lazy" alt="Inicio: saludo, fecha, reloj en vivo, foto de la familia, aviso de mensajes nuevos, ubicación, tarjeta de bienestar y clima de ejemplo."></div>
-          <div class="module-text"><h3>Inicio</h3><p>Pantalla principal: saludo, fecha y reloj en vivo, fotografía familiar, ubicación, tarjetas informativas, accesos rápidos y controles de audio.</p></div>
-        </div>
-        <div class="module-panel" role="tabpanel" id="p-gente" aria-labelledby="t-gente">
-          <div class="device"><img src="assets/img/app-gente.webp" width="1600" height="1112" loading="lazy" alt="Mi gente: carrusel con las fotos de Bryan, Mamá y Papá; a la derecha, el perfil de Mamá con los botones Mensajes y Videollamada y su último mensaje."></div>
-          <div class="module-text"><h3>Mi gente</h3><p>Perfiles, álbum de recuerdos, mensajes locales, fotos y notas de voz. La videollamada es simulada y los contactos se pueden crear, editar y eliminar.</p></div>
-        </div>
-        <div class="module-panel" role="tabpanel" id="p-mundo" aria-labelledby="t-mundo">
-          <div class="device"><img src="assets/img/app-mundo.webp" width="1600" height="1112" loading="lazy" alt="Mi mundo: Mi playlist, música y sonidos de naturaleza, juegos cognitivos (El despertar del paisaje, Vuelo del colibrí, Eco de luces, Completa el refrán) y relajación (respiración guiada, meditación, sonidos relajantes)."></div>
-          <div class="module-text"><h3>Mi mundo</h3><p>Música, recuerdos, juegos cognitivos (El despertar del paisaje, Vuelo del colibrí, Eco de luces, Completa el refrán) y relajación.</p></div>
-        </div>
-        <div class="module-panel" role="tabpanel" id="p-cuidado" aria-labelledby="t-cuidado">
-          <div class="device"><img src="assets/img/app-cuidado.webp" width="1600" height="1112" loading="lazy" alt="Mi cuidado: nota del equipo de salud, «¿Cómo te sientes hoy?», monitor con signos vitales marcados como datos simulados, lo próximo (tratamiento y procedimiento de ejemplo) y la gráfica de ánimo de los últimos 7 días."></div>
-          <div class="module-text"><h3>Mi cuidado</h3><p>Nota del equipo de salud, estado de ánimo con gráfica, monitor con valores simulados, tratamientos, procedimientos y recomendaciones. Información demostrativa.</p></div>
+      <h2 id="h-pruebas">Una exploración inicial, dicha con honestidad</h2>
+      <div class="test">
+        <dl class="spec spec-dark">
+          <div><dt>Objetivo</dt><dd>Explorar la comprensión general de la interfaz y su navegación.</dd></div>
+          <div><dt>Participantes</dt><dd>Aproximadamente cinco personas del equipo y compañeros.</dd></div>
+          <div><dt>Método</dt><dd>Exploración libre, sin tareas ni protocolo formal.</dd></div>
+          <div><dt>Limitación</dt><dd>No hubo pruebas con pacientes (por higiene y condiciones hospitalarias) ni evaluación clínica. No hay resultados cuantitativos.</dd></div>
+          <div><dt>Próximo paso</dt><dd>Pruebas estructuradas con usuarios y personal de salud, con higiene, consentimiento y autorización institucional.</dd></div>
+        </dl>
+        <div class="people" role="img" aria-label="Cerca de cinco participantes: personas del equipo y compañeros. Ningún paciente.">
+          <div class="people-row">
+            <svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>
+          </div>
+          <p><b>≈ 5</b> participantes<br>equipo y compañeros</p>
+          <p class="people-zero"><b>0</b> pacientes</p>
         </div>
       </div>
 
-      <h3>Más pantallas</h3>
-      <div class="screens">
-        <figure>
-          <button class="zoom device device-sm" type="button" data-zoom="assets/img/app-chat.webp" data-cap="Chat con Mamá: una nota de voz y una foto de Mamá con Leslie con el texto «Mira esta foto de nosotras», marcadas como ejemplo." aria-label="Ampliar pantalla"><img src="assets/img/app-chat.webp" width="1600" height="1112" loading="lazy" alt="Chat con Mamá: una nota de voz y una foto de Mamá con Leslie con el texto «Mira esta foto de nosotras», marcadas como ejemplo."><span class="zoom-ic"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
-          <figcaption><b>Mensajes</b> Chat por persona con texto, fotos y notas de voz.</figcaption>
-        </figure>
-        <figure>
-          <button class="zoom device device-sm" type="button" data-zoom="assets/img/app-recuerdos.webp" data-cap="Recuerdos: fotos de viajes de la familia en Machu Picchu, el Taj Mahal y el Cristo Redentor." aria-label="Ampliar pantalla"><img src="assets/img/app-recuerdos.webp" width="1600" height="1112" loading="lazy" alt="Recuerdos: fotos de viajes de la familia en Machu Picchu, el Taj Mahal y el Cristo Redentor."><span class="zoom-ic"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
-          <figcaption><b>Recuerdos</b> Viajes y fotos de la familia, en pase automático.</figcaption>
-        </figure>
-        <figure>
-          <button class="zoom device device-sm" type="button" data-zoom="assets/img/app-campana.webp" data-cap="Llamar a la enfermera: un botón grande y motivos como «Tengo dolor» o «Necesito ir al baño», con el aviso de que en el prototipo el llamado es una demostración." aria-label="Ampliar pantalla"><img src="assets/img/app-campana.webp" width="1600" height="1112" loading="lazy" alt="Llamar a la enfermera: un botón grande y motivos como «Tengo dolor» o «Necesito ir al baño», con el aviso de que en el prototipo el llamado es una demostración."><span class="zoom-ic"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
-          <figcaption><b>Campana</b> Llamar a la enfermera desde cualquier pantalla (simulado).</figcaption>
-        </figure>
-      </div>
+      <h3>Criterios para evaluar más adelante</h3>
+      <p class="fine">No son resultados: es lo que se medirá en las pruebas estructuradas.</p>
+      <ul class="crit">
+        <li>Comprensión de módulos</li><li>Búsqueda de información</li><li>Legibilidad</li><li>Iconos</li><li>Navegación</li><li>Controles</li><li>Comodidad y estabilidad del dispositivo</li><li>Materiales y limpieza</li>
+      </ul>
 
-      <div class="notice notice-on-dark">
-        <svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>
-        <p>Los datos de paciente, familiares, mensajes, tratamientos y signos vitales son demostrativos y no sustituyen la valoración médica. La videollamada y la llamada a enfermería son simuladas. No hay conexión con monitores, historias clínicas ni sistemas hospitalarios. La IA generativa se usó para diseñar y desarrollar; no funciona dentro de la aplicación.</p>
-      </div>
+      <h3>Hacia el producto final</h3>
+      <ul class="todo">
+        <li>Materiales aptos para limpieza y desinfección</li>
+        <li>Estabilidad y resistencia</li>
+        <li>Pruebas en un contexto autorizado</li>
+        <li>Un sistema de fabricación replicable</li>
+        <li>Conectividad y gestión segura de la información</li>
+      </ul>
     </div>
   </section>
 
@@ -513,45 +554,6 @@
     </div>
   </section>
 
-  <!-- ============ PRUEBAS ============ -->
-  <section class="chapter z-indigo" id="pruebas" data-name="Pruebas" aria-labelledby="h-pruebas">
-    <div class="rail"><div class="plate"><span class="plate-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span class="plate-name">Pruebas</span><span class="plate-here">Estás aquí</span></div></div>
-    <div class="body">
-      <h2 id="h-pruebas">Una exploración inicial, dicha con honestidad</h2>
-      <div class="test">
-        <dl class="spec spec-dark">
-          <div><dt>Objetivo</dt><dd>Explorar la comprensión general de la interfaz y su navegación.</dd></div>
-          <div><dt>Participantes</dt><dd>Aproximadamente cinco personas del equipo y compañeros.</dd></div>
-          <div><dt>Método</dt><dd>Exploración libre, sin tareas ni protocolo formal.</dd></div>
-          <div><dt>Limitación</dt><dd>No hubo pruebas con pacientes (por higiene y condiciones hospitalarias) ni evaluación clínica. No hay resultados cuantitativos.</dd></div>
-          <div><dt>Próximo paso</dt><dd>Pruebas estructuradas con usuarios y personal de salud, con higiene, consentimiento y autorización institucional.</dd></div>
-        </dl>
-        <div class="people" role="img" aria-label="Cerca de cinco participantes: personas del equipo y compañeros. Ningún paciente.">
-          <div class="people-row">
-            <svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>
-          </div>
-          <p><b>≈ 5</b> participantes<br>equipo y compañeros</p>
-          <p class="people-zero"><b>0</b> pacientes</p>
-        </div>
-      </div>
-
-      <h3>Criterios para evaluar más adelante</h3>
-      <p class="fine">No son resultados: es lo que se medirá en las pruebas estructuradas.</p>
-      <ul class="crit">
-        <li>Comprensión de módulos</li><li>Búsqueda de información</li><li>Legibilidad</li><li>Iconos</li><li>Navegación</li><li>Controles</li><li>Comodidad y estabilidad del dispositivo</li><li>Materiales y limpieza</li>
-      </ul>
-
-      <h3>Hacia el producto final</h3>
-      <ul class="todo">
-        <li>Materiales aptos para limpieza y desinfección</li>
-        <li>Estabilidad y resistencia</li>
-        <li>Pruebas en un contexto autorizado</li>
-        <li>Un sistema de fabricación replicable</li>
-        <li>Conectividad y gestión segura de la información</li>
-      </ul>
-    </div>
-  </section>
-
   <!-- ============ EQUIPO ============ -->
   <section class="chapter z-light" id="equipo" data-name="Equipo" aria-labelledby="h-equipo">
     <div class="rail"><div class="plate"><span class="plate-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><span class="plate-name">Equipo</span><span class="plate-here">Estás aquí</span></div></div>
@@ -599,6 +601,6 @@
   <button class="lb-btn lb-close" type="button" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
 </dialog>
 
-<script src="main.js?v=6" defer></script>
+<script src="main.js?v=7" defer></script>
 </body>
 </html>
