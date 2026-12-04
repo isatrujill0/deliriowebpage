@@ -3,6 +3,29 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- Destellos, como en el fondo de la app ---------- */
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  $$('.hero, .z-indigo, .z-blue, .z-deep').forEach((zone) => {
+    const layer = document.createElement('div');
+    layer.className = 'fx sparks';
+    layer.setAttribute('aria-hidden', 'true');
+    const n = zone.classList.contains('hero') ? 46 : Math.min(40, Math.round(zone.offsetHeight / 70));
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('i');
+      const star = rnd() < 0.45;
+      s.className = star ? 'spark' : 'spark dot';
+      const t = Math.round((3 + rnd() * 3) * 10) / 10;
+      const size = star ? 14 + rnd() * 22 : 5 + rnd() * 7;
+      s.style.cssText = `--x:${(rnd() * 100).toFixed(1)}%;--y:${(rnd() * 100).toFixed(1)}%;--s:${size.toFixed(1)}px;` +
+        // el ascenso dura tres parpadeos, así reinicia cuando el destello está apagado
+        `--t:${t.toFixed(1)}s;--r:${(t * 3).toFixed(1)}s;--d:${(-rnd() * 10).toFixed(1)}s;` +
+        `--dx:${(rnd() * 40 - 20).toFixed(0)}px;--o:${(0.6 + rnd() * 0.4).toFixed(2)}`;
+      layer.appendChild(s);
+    }
+    zone.prepend(layer);
+  });
+
   /* ---------- Directorio y «Estás aquí» ---------- */
   const chapters = $$('.chapter');
   const links = $$('.dir-list a');

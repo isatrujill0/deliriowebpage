@@ -86,6 +86,16 @@
     "name": "button-sweep",
     "value": "0.45s",
     "purpose": "Relleno que se desliza en los botones."
+   },
+   {
+    "name": "sparkle",
+    "value": "titileo 3–6 s, ascenso de tres ciclos",
+    "purpose": "Destellos de la app en las zonas oscuras."
+   },
+   {
+    "name": "petals",
+    "value": "sway 26–35 s, drift 40 s",
+    "purpose": "Pétalos y ola de la app al pie de la portada."
    }
   ],
   "breakpoints": [
@@ -163,7 +173,7 @@
   "northStar": "Señalética de orientación",
   "overview": "SYNK orienta a una persona hospitalizada; la página orienta a su lector como lo hace la señalética de un hospital: una línea guía continua, placas por capítulo y un directorio con «Estás aquí».",
   "keyCharacteristics": [
-   "Campos de color planos de la paleta del equipo",
+   "El degradado nocturno de la app con resplandores lavanda, pétalos que se mecen y destellos que titilan",
    "Lexend como única voz",
    "Capturas y fotos reales",
    "Contenido largo por pasos"
@@ -185,7 +195,7 @@
    "Mostrar el texto largo por pasos"
   ],
   "donts": [
-   "No usar glassmorphism ni brillos de color",
+   "No inventar efectos fuera de los de la app ni usar glassmorphism",
    "No poner etiquetas encima de los títulos"
   ]
  }

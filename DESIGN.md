@@ -108,7 +108,7 @@ El contenido se cuenta con material real (capturas de la app, fotos de la impres
 
 ## Colors
 
-Paleta del equipo como campos planos de señalética; cada capítulo es una zona de color entera.
+Paleta del equipo, con el mismo fondo de la aplicación para que página y app se lean como un solo sistema. Las zonas oscuras (portada, Proceso, Aplicación, Pruebas, Fuentes) usan el degradado nocturno de la app: índigo `#232a85` → `#3341ac` con resplandores lavanda y periwinkle. Las zonas claras llevan un lavanda muy suave (`#f8f7ff` → `#f2f0ff`).
 
 - **Índigo** `#202a85`: portada, barra de directorio, capítulos oscuros, placas de dato y tableros de directorio.
 - **Azul** `#303fa8`: la zona de la aplicación.
@@ -133,7 +133,7 @@ Una sola familia: Lexend, la misma de la app, alojada en el sitio. El logotipo S
 
 ## Elevation & Depth
 
-Planos, sin vidrio ni resplandores. Hay sombra solo en el marco del dispositivo (`0 40px 80px -36px rgb(0 0 0 / .85)`) y al pasar el cursor sobre tarjetas y botones (sombra con desplazamiento y negro neutro). El dispositivo de la portada lleva una ligera perspectiva (`rotateY(-5deg)`).
+El ambiente viene de la app: en la portada, dos resplandores lavanda se desplazan despacio (22–28 s), y abajo se mecen los pétalos translúcidos y la ola de la app (26–40 s). En todas las zonas oscuras hay destellos: estrellas de cuatro puntas y puntos de luz que titilan (3–6 s) y suben despacio; el ascenso dura tres parpadeos para reiniciarse con el destello apagado. Todo está detrás del contenido, no recibe clics y se queda quieto con `prefers-reduced-motion`. No se usa vidrio. Hay sombra en el marco del dispositivo (`0 40px 80px -36px rgb(0 0 0 / .85)`) y al pasar el cursor sobre tarjetas y botones (sombra con desplazamiento y negro neutro). El dispositivo de la portada lleva una ligera perspectiva (`rotateY(-5deg)`).
 
 ## Shapes
 
@@ -155,6 +155,7 @@ Rectángulos redondeados de señal (de 14 a 24px), pastillas para botones y etiq
 - Usar capturas reales de la app y fotos reales del prototipo; marcar los datos de demostración.
 - Mostrar el contenido largo por pasos o en acordeones antes que en muros de texto.
 - Mantener separados «Documental», «Decisión del equipo» y «Supuesto».
-- No usar glassmorphism, degradados decorativos ni sombras de color que brillen.
+- Usar solo los degradados, pétalos y destellos de la app; no inventar otros efectos ni usar glassmorphism.
+- Revisar el contraste sobre la parte más clara del degradado: el texto secundario sobre la portada va en `#f3f1ff` o blanco.
 - No poner etiquetas encima de los títulos: el nombre del capítulo vive en la placa del riel.
 - No presentar como reales la videollamada, la llamada a enfermería ni los signos vitales.
