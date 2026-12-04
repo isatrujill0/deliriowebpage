@@ -11,10 +11,29 @@
 <meta property="og:image" content="assets/img/app-inicio.webp">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=16">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="styles.css?v=17">
+<script>
+/* Entrada corta: SYNK y su frase aparecen y en menos de un segundo y medio dejan ver la portada.
+   Se salta con un clic, una tecla, la rueda o un toque. No sale si se llega a un capítulo o con movimiento reducido. */
+(function (d) {
+  d.classList.add('js');
+  if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  d.classList.add('intro-play');
+  var ev = ['pointerdown', 'keydown', 'wheel', 'touchstart'], t;
+  function end() {
+    if (!d.classList.contains('intro-play')) return;
+    clearTimeout(t);
+    d.classList.replace('intro-play', 'intro-out');
+    ev.forEach(function (e) { removeEventListener(e, end); });
+    setTimeout(function () { d.classList.remove('intro-out'); }, 500);
+  }
+  t = setTimeout(end, 950);
+  ev.forEach(function (e) { addEventListener(e, end, { passive: true }); });
+})(document.documentElement);
+</script>
 </head>
 <body>
+<div class="intro" aria-hidden="true"><div class="intro-mark"><svg viewBox="0 0 60 14"><path d="M4 12 Q30 -6 56 12"/></svg><span>SYNK</span></div><p class="intro-slogan">En sintonía con tu bienestar</p></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -644,6 +663,6 @@
   <button class="lb-btn lb-close" type="button" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
 </dialog>
 
-<script src="main.js?v=16" defer></script>
+<script src="main.js?v=17" defer></script>
 </body>
 </html>
